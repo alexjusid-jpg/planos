@@ -19,6 +19,10 @@ PROJECTS = [
     {"id": "nesher", "main": True,
      "name": {"he": "נשר – מרכז רפואי גריאטרי", "en": "Nesher – Geriatric medical center", "es": "Nesher – Centro médico geriátrico"},
      "sub": {"he": "קריאת אחות", "en": "Nurse call", "es": "Llamada de enfermería"}},
+    # Nombre exacto en los 3 idiomas (nunca escribirlo en letras latinas).
+    {"id": "baana_karmiel", "main": True,
+     "name": {"he": "מרכז גריאטרי בענה כרמיאל", "en": "מרכז גריאטרי בענה כרמיאל", "es": "מרכז גריאטרי בענה כרמיאל"},
+     "sub": {"he": "קריאת אחות · v1", "en": "Nurse call · v1", "es": "Llamada de enfermería · v1"}},
     {"id": "yoseftal_rev05", "main": False, "name": {"he": "יוספטל · REV05", "en": "Yoseftal · REV05", "es": "Yoseftal · REV05"}, "sub": {}},
     {"id": "yoseftal", "main": False, "name": {"he": "יוספטל · גרסה ראשונה", "en": "Yoseftal · first version", "es": "Yoseftal · primera versión"}, "sub": {}},
     {"id": "yoseftal_ex1", "main": False, "name": {"he": "יוספטל · דוגמה 1", "en": "Yoseftal · example 1", "es": "Yoseftal · ejemplo 1"}, "sub": {}},
