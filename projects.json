@@ -156,6 +156,14 @@
     "files": [
      "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
+     "migdalei/demo/productos/ACE40320203-tirador.jpg",
+     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
+     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
+     "migdalei/demo/productos/ACE41220316-metal.jpg",
+     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
+     "migdalei/demo/productos/ACE41320100-presencia.png",
+     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
+     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg",
      "migdalei/he/BOQ_HE.xlsx",
      "migdalei/he/Manual_de_uso_HE.pdf",
      "migdalei/he/README_HE.md",
@@ -199,12 +207,20 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 53207267
+    "bytes": 53437602
    },
    "en": {
     "files": [
      "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
+     "migdalei/demo/productos/ACE40320203-tirador.jpg",
+     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
+     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
+     "migdalei/demo/productos/ACE41220316-metal.jpg",
+     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
+     "migdalei/demo/productos/ACE41320100-presencia.png",
+     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
+     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg",
      "migdalei/en/BOQ_EN.xlsx",
      "migdalei/en/Manual_de_uso_EN.pdf",
      "migdalei/en/README_EN.md",
@@ -248,12 +264,20 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 56966037
+    "bytes": 57196372
    },
    "es": {
     "files": [
      "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
+     "migdalei/demo/productos/ACE40320203-tirador.jpg",
+     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
+     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
+     "migdalei/demo/productos/ACE41220316-metal.jpg",
+     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
+     "migdalei/demo/productos/ACE41320100-presencia.png",
+     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
+     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg",
      "migdalei/es/BOQ_ES.xlsx",
      "migdalei/es/LEEME_ES.md",
      "migdalei/es/Manual_de_uso_ES.pdf",
@@ -297,7 +321,7 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 57138130
+    "bytes": 57368465
    }
   }
  },
