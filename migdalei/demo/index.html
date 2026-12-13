@@ -435,7 +435,7 @@ function loop(){requestAnimationFrame(loop);const tt=performance.now()/600;for(c
 }
 
 loop();
-try{window.demo={cam,ctr,P,raise,reset:()=>{events=[];renderSide();colorLP()},cfg,presence,cancelEv,buildDev,setLabels:v=>{showLabels=v;buildDev()},R,S}}catch(e){}
+try{window.demo={openTab,closeTab:()=>{$("#tapp").hidden=true},cam,ctr,P,raise,reset:()=>{events=[];renderSide();colorLP()},cfg,presence,cancelEv,buildDev,setLabels:v=>{showLabels=v;buildDev()},R,S}}catch(e){}
 // ---------- 2D SVG plans ----------
 function svgPlan(conn){const sc=80,ox=0.6,oy=9.3,X=x=>(x+ox)*sc,Y=y=>(oy-y)*sc,t=L[lang];let s=`<svg viewBox="0 0 ${8.6*sc} ${18.6*sc}" xmlns="http://www.w3.org/2000/svg" font-family="Hanken Grotesk,system-ui,sans-serif">`;
  s+=`<rect width="100%" height="100%" fill="#fff"/>`;
