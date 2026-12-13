@@ -86,7 +86,7 @@ p_metal:"Panel metálico VoIP + SOS + presencia (ACE81211936)",p_pvc:"Panel PVC 
 t8:"SmartFonet 8\" (ACE52040720)",t7:"SmartFonet 7\" (ACE52040718)",
 nsT:"Puesto de enfermería (afuera)",nsIdle:"Sin llamadas. Tocá un equipo en el 3D o «Simular llamada».",
 ev_pull:"Alarma de baño",ev_panel:"Llamada de voz – dormitorio",ev_tab:"Pedido desde la tablet – living",
-note:"Colores de plástico negro, rojo, dorado y verde: muestra visual, a confirmar con Advantecnia. Vidrio celeste y metal plateado: muestras reales (propuesta 9722600020).",
+note:"Solo productos reales de la propuesta 9722600020 de Advantecnia (blanco, vidrio celeste y metal plateado).",
 
 rooms:{BED:"Dormitorio",LIV:"Living – comedor – cocina",B1:"Baño 1",B2:"Baño 2",HALL:"Pasillo",ST:"Estudio",BAL:"Balcón",COR:"Pasillo del edificio",NS:"Cubículo de enfermería"},
 dev:{PRE:"Presencia / cancelación – entrada",T1:"Tirador inodoro – baño 1",T2:"Tirador ducha – baño 1",T3:"Tirador inodoro – baño 2",T4:"Tirador ducha – baño 2",TAB:"Tablet – living",PNL:"Panel de voz – dormitorio",LP:"Luz de pasillo (opcional)",LC:"Concentrador LCOM (techo)",NS:"Puesto de enfermería (pantalla táctil)",SW:"Mini switch PoE",SRV:"Servidor Buslogic",AP:"Punto Wi-Fi",WT:"Reloj de la enfermera"},
@@ -101,7 +101,7 @@ p_metal:"Metal panel VoIP + SOS + presence (ACE81211936)",p_pvc:"PVC 3-button pa
 t8:"SmartFonet 8\" (ACE52040720)",t7:"SmartFonet 7\" (ACE52040718)",
 nsT:"Nurse station (outside)",nsIdle:"No calls. Tap a device in 3D or “Simulate call”.",
 ev_pull:"Bathroom alarm",ev_panel:"Voice call – bedroom",ev_tab:"Request from tablet – living room",
-note:"Black, red, gold and green plastic: visual mock-up, to be confirmed with Advantecnia. Light-blue glass and silver metal: real samples (proposal 9722600020).",
+note:"Only real products from Advantecnia proposal 9722600020 (white, light-blue glass and silver metal).",
 
 rooms:{BED:"Bedroom",LIV:"Living – dining – kitchen",B1:"Bathroom 1",B2:"Bathroom 2",HALL:"Hallway",ST:"Study",BAL:"Balcony",COR:"Building corridor",NS:"Nurse cubicle"},
 dev:{PRE:"Presence / cancel – entrance",T1:"Pull cord toilet – bath 1",T2:"Pull cord shower – bath 1",T3:"Pull cord toilet – bath 2",T4:"Pull cord shower – bath 2",TAB:"Tablet – living room",PNL:"Voice panel – bedroom",LP:"Corridor light (optional)",LC:"LCOM concentrator (ceiling)",NS:"Nurse station (touch screen)",SW:"PoE mini switch",SRV:"Buslogic server",AP:"Wi-Fi access point",WT:"Nurse smartwatch"},
@@ -116,7 +116,7 @@ p_metal:"פנל מתכת VoIP + SOS + נוכחות (ACE81211936)",p_pvc:"פנל 
 t8:"SmartFonet 8\" (ACE52040720)",t7:"SmartFonet 7\" (ACE52040718)",
 nsT:"עמדת אחות (בחוץ)",nsIdle:"אין קריאות. לחצו על אביזר בתלת־ממד או על «הדמיית קריאה».",
 ev_pull:"אזעקת שירותים",ev_panel:"קריאה קולית – חדר שינה",ev_tab:"בקשה מהטאבלט – סלון",
-note:"צבעי פלסטיק שחור, אדום, זהב וירוק: הדמיה בלבד, לאישור מול Advantecnia. זכוכית תכלת ומתכת כסופה: דוגמאות אמיתיות (הצעה 9722600020).",
+note:"רק מוצרים אמיתיים מהצעה 9722600020 של Advantecnia (לבן, זכוכית תכלת ומתכת כסופה).",
 
 rooms:{BED:"חדר שינה",LIV:"סלון – פינת אוכל – מטבח",B1:"שירותים 1",B2:"שירותים 2",HALL:"מסדרון",ST:"חדר עבודה",BAL:"מרפסת",COR:"מסדרון הבניין",NS:"תא עמדת אחות"},
 dev:{PRE:"נוכחות / ביטול – כניסה",T1:"משיכת חירום אסלה – שירותים 1",T2:"משיכת חירום מקלחת – שירותים 1",T3:"משיכת חירום אסלה – שירותים 2",T4:"משיכת חירום מקלחת – שירותים 2",TAB:"טאבלט – סלון",PNL:"פנל דיבור – חדר שינה",LP:"מנורת מסדרון (אופציונלי)",LC:"מרכז LCOM (תקרה)",NS:"עמדת אחות (מסך מגע)",SW:"מתג PoE קטן",SRV:"שרת Buslogic",AP:"נקודת Wi-Fi",WT:"שעון לאחות"},
@@ -409,7 +409,7 @@ const MN={"40320203":["Tirador SOS (baño y ducha)","SOS pull cord (toilet & sho
 const LI={es:0,en:1,he:2};
 const mName=k=>MN[k][LI[lang]];
 const mCode=k=>k.split("+").map(p=>CAT[p][0]).join(" + ");
-const mCol=k=>CAT[k.split("+")[0]][4];
+const mCol=k=>false;// colores de marco desactivados: no existen (Alex, 14/12/2026). Solo productos reales.
 function mImg(k,c){const p=k.split("+")[0],[code,tk,,,col,fr]=CAT[p];if(p==="40320203"&&c==="white")return TEX.pullfull;if(col&&c!=="white"&&imgs[tk]){const t=texFor(tk,c,fr);try{return t.image.toDataURL()}catch(e){}}return TEX[tk]}
 function devInfo(id){const t=L[lang],c=cfg[id];if(!c)return{img:"",code:"",fin:id==="NS"?t.nsSoft:"",call:null};const loc=LOC[id];
  return{img:mImg(c.m,c.c),code:mCode(c.m),fin:mName(c.m)+(mCol(c.m)?" · "+t["f_"+c.c]:""),call:loc==="bath"?"pull":loc==="panel"?"panel":loc==="tab"?"tab":null,pres:loc==="pres"||c.m==="81211936"}}
