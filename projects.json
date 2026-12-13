@@ -154,6 +154,8 @@
   "zip": {
    "he": {
     "files": [
+     "migdalei/demo/LEEME.md",
+     "migdalei/demo/index.html",
      "migdalei/he/BOQ_HE.xlsx",
      "migdalei/he/Manual_de_uso_HE.pdf",
      "migdalei/he/README_HE.md",
@@ -197,10 +199,12 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 51662326
+    "bytes": 51831095
    },
    "en": {
     "files": [
+     "migdalei/demo/LEEME.md",
+     "migdalei/demo/index.html",
      "migdalei/en/BOQ_EN.xlsx",
      "migdalei/en/Manual_de_uso_EN.pdf",
      "migdalei/en/README_EN.md",
@@ -244,10 +248,12 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 55421096
+    "bytes": 55589865
    },
    "es": {
     "files": [
+     "migdalei/demo/LEEME.md",
+     "migdalei/demo/index.html",
      "migdalei/es/BOQ_ES.xlsx",
      "migdalei/es/LEEME_ES.md",
      "migdalei/es/Manual_de_uso_ES.pdf",
@@ -291,7 +297,7 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 55593189
+    "bytes": 55761958
    }
   }
  },
