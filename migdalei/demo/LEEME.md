@@ -14,3 +14,10 @@ Sub-plano de Migdalei. Una sola página con selector de idioma (ES / EN / עב).
 - Alarma: llamada (rojo) → Presencia (verde) → Cancelar.
 - Muebles 3D: KayKit Furniture Bits (CC0, uso libre) incrustados en la página.
 - Lista de modelos por lugar: objeto `OPTS`; fichas de cada código: objeto `CAT`; nombres: objeto `MN`.
+
+## Paquete completo (14/12/2026)
+- Tarjeta propia en el inicio: "Migdalei Yam HaTijon – Departamento Demo" (id `migdalei/demo` en tools/build_projects.py).
+- Páginas de descargas: `es/`, `en/`, `he/` (video, planos 2D PDF, AutoCAD DXF, BOQ Excel y PDF). Compartido en `comun/`: modelo BIM (IFC) y paredes de muestra (PDF, DXF, PPTX).
+- ZIP listos para iCloud en `zip/` (no entran en el ZIP del inicio).
+- Generadores (fuera del repo): /home/claude/pkg/dxf_ifc.py, boqx.py, pages.py; video: /home/claude/vid1/mk.py.
+- El DXF de la versión en hebreo tiene el texto en inglés (el hebreo se ve al revés en muchos programas CAD).

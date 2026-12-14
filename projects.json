@@ -154,18 +154,7 @@
   "zip": {
    "he": {
     "files": [
-     "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
-     "migdalei/demo/paredes/LEEME.md",
-     "migdalei/demo/paredes/index.html",
-     "migdalei/demo/productos/ACE40320203-tirador.jpg",
-     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
-     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
-     "migdalei/demo/productos/ACE41220316-metal.jpg",
-     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
-     "migdalei/demo/productos/ACE41320100-presencia.png",
-     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
-     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg",
      "migdalei/he/BOQ_HE.xlsx",
      "migdalei/he/Manual_de_uso_HE.pdf",
      "migdalei/he/README_HE.md",
@@ -209,22 +198,11 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 54861351
+    "bytes": 53218707
    },
    "en": {
     "files": [
-     "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
-     "migdalei/demo/paredes/LEEME.md",
-     "migdalei/demo/paredes/index.html",
-     "migdalei/demo/productos/ACE40320203-tirador.jpg",
-     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
-     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
-     "migdalei/demo/productos/ACE41220316-metal.jpg",
-     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
-     "migdalei/demo/productos/ACE41320100-presencia.png",
-     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
-     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg",
      "migdalei/en/BOQ_EN.xlsx",
      "migdalei/en/Manual_de_uso_EN.pdf",
      "migdalei/en/README_EN.md",
@@ -268,22 +246,11 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 58620121
+    "bytes": 56977477
    },
    "es": {
     "files": [
-     "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
-     "migdalei/demo/paredes/LEEME.md",
-     "migdalei/demo/paredes/index.html",
-     "migdalei/demo/productos/ACE40320203-tirador.jpg",
-     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
-     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
-     "migdalei/demo/productos/ACE41220316-metal.jpg",
-     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
-     "migdalei/demo/productos/ACE41320100-presencia.png",
-     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
-     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg",
      "migdalei/es/BOQ_ES.xlsx",
      "migdalei/es/LEEME_ES.md",
      "migdalei/es/Manual_de_uso_ES.pdf",
@@ -327,7 +294,145 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 58792214
+    "bytes": 57149570
+   }
+  }
+ },
+ {
+  "id": "migdalei/demo",
+  "main": true,
+  "name": {
+   "he": "מגדלי ים התיכון – דירה לדוגמה",
+   "en": "Migdalei Yam HaTikhon – Sample apartment",
+   "es": "Migdalei Yam HaTijon – Departamento Demo"
+  },
+  "sub": {
+   "he": "דירה טיפוס G · קריאת אחות",
+   "en": "Type G apartment · Nurse call",
+   "es": "Departamento tipo G · Llamada de enfermería"
+  },
+  "open": {
+   "he": "migdalei/demo/he/",
+   "en": "migdalei/demo/en/",
+   "es": "migdalei/demo/es/"
+  },
+  "zip": {
+   "he": {
+    "files": [
+     "migdalei/demo/LEEME.md",
+     "migdalei/demo/comun/Gabinete_de_Comunicaciones_2D.dxf",
+     "migdalei/demo/comun/Gabinete_de_Comunicaciones_2D.pdf",
+     "migdalei/demo/comun/Pared_Bano_2D.dxf",
+     "migdalei/demo/comun/Pared_Bano_2D.pdf",
+     "migdalei/demo/comun/Pared_Bano_Publico_2D.dxf",
+     "migdalei/demo/comun/Pared_Bano_Publico_2D.pdf",
+     "migdalei/demo/comun/Pared_Dormitorio_2D.dxf",
+     "migdalei/demo/comun/Pared_Dormitorio_2D.pdf",
+     "migdalei/demo/comun/Pared_Entrada_2D.dxf",
+     "migdalei/demo/comun/Pared_Entrada_2D.pdf",
+     "migdalei/demo/comun/Pared_Living_2D.dxf",
+     "migdalei/demo/comun/Pared_Living_2D.pdf",
+     "migdalei/demo/comun/Paredes_de_muestra_EN-HE.pptx",
+     "migdalei/demo/comun/Puesto_de_Enfermeria_2D.dxf",
+     "migdalei/demo/comun/Puesto_de_Enfermeria_2D.pdf",
+     "migdalei/demo/comun/modelo_BIM.ifc",
+     "migdalei/demo/he/BOQ_HE.pdf",
+     "migdalei/demo/he/BOQ_HE.xlsx",
+     "migdalei/demo/he/index.html",
+     "migdalei/demo/he/plano_CAD_EN.dxf",
+     "migdalei/demo/he/planos_2D_HE.pdf",
+     "migdalei/demo/he/video_HE.mp4",
+     "migdalei/demo/index.html",
+     "migdalei/demo/paredes/LEEME.md",
+     "migdalei/demo/paredes/index.html",
+     "migdalei/demo/productos/ACE40320203-tirador.jpg",
+     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
+     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
+     "migdalei/demo/productos/ACE41220316-metal.jpg",
+     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
+     "migdalei/demo/productos/ACE41320100-presencia.png",
+     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
+     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg"
+    ],
+    "bytes": 10322097
+   },
+   "en": {
+    "files": [
+     "migdalei/demo/LEEME.md",
+     "migdalei/demo/comun/Gabinete_de_Comunicaciones_2D.dxf",
+     "migdalei/demo/comun/Gabinete_de_Comunicaciones_2D.pdf",
+     "migdalei/demo/comun/Pared_Bano_2D.dxf",
+     "migdalei/demo/comun/Pared_Bano_2D.pdf",
+     "migdalei/demo/comun/Pared_Bano_Publico_2D.dxf",
+     "migdalei/demo/comun/Pared_Bano_Publico_2D.pdf",
+     "migdalei/demo/comun/Pared_Dormitorio_2D.dxf",
+     "migdalei/demo/comun/Pared_Dormitorio_2D.pdf",
+     "migdalei/demo/comun/Pared_Entrada_2D.dxf",
+     "migdalei/demo/comun/Pared_Entrada_2D.pdf",
+     "migdalei/demo/comun/Pared_Living_2D.dxf",
+     "migdalei/demo/comun/Pared_Living_2D.pdf",
+     "migdalei/demo/comun/Paredes_de_muestra_EN-HE.pptx",
+     "migdalei/demo/comun/Puesto_de_Enfermeria_2D.dxf",
+     "migdalei/demo/comun/Puesto_de_Enfermeria_2D.pdf",
+     "migdalei/demo/comun/modelo_BIM.ifc",
+     "migdalei/demo/en/BOQ_EN.pdf",
+     "migdalei/demo/en/BOQ_EN.xlsx",
+     "migdalei/demo/en/index.html",
+     "migdalei/demo/en/plano_CAD_EN.dxf",
+     "migdalei/demo/en/planos_2D_EN.pdf",
+     "migdalei/demo/en/video_EN.mp4",
+     "migdalei/demo/index.html",
+     "migdalei/demo/paredes/LEEME.md",
+     "migdalei/demo/paredes/index.html",
+     "migdalei/demo/productos/ACE40320203-tirador.jpg",
+     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
+     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
+     "migdalei/demo/productos/ACE41220316-metal.jpg",
+     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
+     "migdalei/demo/productos/ACE41320100-presencia.png",
+     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
+     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg"
+    ],
+    "bytes": 10453089
+   },
+   "es": {
+    "files": [
+     "migdalei/demo/LEEME.md",
+     "migdalei/demo/comun/Gabinete_de_Comunicaciones_2D.dxf",
+     "migdalei/demo/comun/Gabinete_de_Comunicaciones_2D.pdf",
+     "migdalei/demo/comun/Pared_Bano_2D.dxf",
+     "migdalei/demo/comun/Pared_Bano_2D.pdf",
+     "migdalei/demo/comun/Pared_Bano_Publico_2D.dxf",
+     "migdalei/demo/comun/Pared_Bano_Publico_2D.pdf",
+     "migdalei/demo/comun/Pared_Dormitorio_2D.dxf",
+     "migdalei/demo/comun/Pared_Dormitorio_2D.pdf",
+     "migdalei/demo/comun/Pared_Entrada_2D.dxf",
+     "migdalei/demo/comun/Pared_Entrada_2D.pdf",
+     "migdalei/demo/comun/Pared_Living_2D.dxf",
+     "migdalei/demo/comun/Pared_Living_2D.pdf",
+     "migdalei/demo/comun/Paredes_de_muestra_EN-HE.pptx",
+     "migdalei/demo/comun/Puesto_de_Enfermeria_2D.dxf",
+     "migdalei/demo/comun/Puesto_de_Enfermeria_2D.pdf",
+     "migdalei/demo/comun/modelo_BIM.ifc",
+     "migdalei/demo/es/BOQ_ES.pdf",
+     "migdalei/demo/es/BOQ_ES.xlsx",
+     "migdalei/demo/es/index.html",
+     "migdalei/demo/es/plano_CAD_ES.dxf",
+     "migdalei/demo/es/planos_2D_ES.pdf",
+     "migdalei/demo/es/video_ES.mp4",
+     "migdalei/demo/index.html",
+     "migdalei/demo/paredes/LEEME.md",
+     "migdalei/demo/paredes/index.html",
+     "migdalei/demo/productos/ACE40320203-tirador.jpg",
+     "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
+     "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
+     "migdalei/demo/productos/ACE41220316-metal.jpg",
+     "migdalei/demo/productos/ACE41220316-vidrio.jpg",
+     "migdalei/demo/productos/ACE41320100-presencia.png",
+     "migdalei/demo/productos/ACE52040720-tablet-8.jpg",
+     "migdalei/demo/productos/ACE81211936-panel-dormitorio.jpg"
+    ],
+    "bytes": 10487525
    }
   }
  },

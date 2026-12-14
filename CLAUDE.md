@@ -38,6 +38,7 @@ Dirección pública: https://alexjusid-jpg.github.io/planos/ (no indexada: `robo
 |---|---|---|---|
 | `yoseftal_rev08` (principal) | Yoseftal – Pabellón de internación | Yoseftal – Hospital ward | יוספטל – מחלקת אשפוז |
 | `migdalei` | Migdalei Yam HaTijon – Departamentos tutelados | Migdalei Yam HaTikhon – Assisted living | מגדלי ים התיכון – דיור מוגן |
+| `migdalei/demo` | Migdalei Yam HaTijon – Departamento Demo | Migdalei Yam HaTikhon – Sample apartment | מגדלי ים התיכון – דירה לדוגמה |
 | `nesher` | Nesher – Centro médico geriátrico | Nesher – Geriatric medical center | נשר – מרכז רפואי גריאטרי |
 | `baana_karmiel` | מרכז גריאטרי בענה כרמיאל | מרכז גריאטרי בענה כרמיאל | מרכז גריאטרי בענה כרמיאל |
 | `yoseftal_rev05` | Yoseftal · REV05 | Yoseftal · REV05 | יוספטל · REV05 |

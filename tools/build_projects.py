@@ -16,6 +16,10 @@ PROJECTS = [
     {"id": "migdalei", "main": True,
      "name": {"he": "מגדלי ים התיכון – דיור מוגן", "en": "Migdalei Yam HaTikhon – Assisted living", "es": "Migdalei Yam HaTijon – Departamentos tutelados"},
      "sub": {"he": "קריאת אחות", "en": "Nurse call", "es": "Llamada de enfermería"}},
+    # Departamento Demo: vive dentro de migdalei/demo, pero tiene su propia tarjeta (pedido de Alex, 14/12/2026).
+    {"id": "migdalei/demo", "main": True,
+     "name": {"he": "מגדלי ים התיכון – דירה לדוגמה", "en": "Migdalei Yam HaTikhon – Sample apartment", "es": "Migdalei Yam HaTijon – Departamento Demo"},
+     "sub": {"he": "דירה טיפוס G · קריאת אחות", "en": "Type G apartment · Nurse call", "es": "Departamento tipo G · Llamada de enfermería"}},
     {"id": "nesher", "main": True,
      "name": {"he": "נשר – מרכז רפואי גריאטרי", "en": "Nesher – Geriatric medical center", "es": "Nesher – Centro médico geriátrico"},
      "sub": {"he": "קריאת אחות", "en": "Nurse call", "es": "Llamada de enfermería"}},
@@ -53,7 +57,8 @@ def refs(html_path):
 out = []
 for p in PROJECTS:
     pid = p["id"]
-    mine = [f for f in files if f.startswith(pid + "/")]
+    nested = [q["id"] + "/" for q in PROJECTS if q["id"] != pid and q["id"].startswith(pid + "/")]
+    mine = [f for f in files if f.startswith(pid + "/") and not any(f.startswith(n) for n in nested) and not f.endswith(".zip")]
     has_lang = all(any(f.startswith(f"{pid}/{l}/") for f in mine) for l in LANGS)
     entry = {k: p[k] for k in ("id", "main", "name", "sub")}
     cov = {"yoseftal_rev08": "Yoseftal", "migdalei": "Migdalei", "nesher": "Nesher"}.get(pid)
