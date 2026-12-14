@@ -145,7 +145,7 @@ function renderCols(){const t=L[lang];$("#cols").innerHTML=`<span>${esc(t.wall)}
  const go=()=>{const c=($("#ral").value.match(/\d{4}/)||[""])[0];if(!c)return;if(RAL[c]){fin=["ral"+c,RAL[c],"RAL "+c,"RAL "+c];ralMsg=t.ral_ok.replace("{c}",c);build()}else ralMsg=t.ral_no.replace("{c}",c);renderCols()};$("#ralb").onclick=go;$("#ral").onkeydown=e=>{if(e.key==="Enter")go()}}
 function setLang(l){lang=l;ralMsg="";document.documentElement.lang=l;document.documentElement.dir=l==="he"?"rtl":"ltr";$("#t").textContent=L[l].t;for(const b of document.querySelectorAll("[data-l]"))b.classList.toggle("on",b.dataset.l===l);renderWalls();renderCols();build()}
 for(const b of document.querySelectorAll("[data-l]"))b.onclick=()=>setLang(b.dataset.l);
-const hw=(location.hash||"").slice(1);if(L.en.names[hw])wid=hw;
+const hw=(location.hash||"").slice(1);if(L.en.names[hw])wid=hw;if(hw==="he")setTimeout(()=>W3.setLang("he"),0);
 function loop(){requestAnimationFrame(loop);const v=$("#v"),w=v.clientWidth,h=v.clientHeight;if(R.domElement.width!==Math.floor(w*R.getPixelRatio())||R.domElement.height!==Math.floor(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}ctr.update();R.render(S,cam)}
 setLang("en");loop();try{window.W3={setView,build,cam,ctr,setLang,setFin:(id,ral)=>{if(ral){$("#ral").value=ral;$("#ralb").click()}else{fin=FIN.find(f=>f[0]===id);ralMsg="";renderCols();build()}},selectWall:k=>{wid=k;view="all";renderWalls();build()}}}catch(e){}
 }

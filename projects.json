@@ -156,6 +156,8 @@
     "files": [
      "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
+     "migdalei/demo/paredes/LEEME.md",
+     "migdalei/demo/paredes/index.html",
      "migdalei/demo/productos/ACE40320203-tirador.jpg",
      "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
      "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
@@ -207,12 +209,14 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 53438748
+    "bytes": 54861351
    },
    "en": {
     "files": [
      "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
+     "migdalei/demo/paredes/LEEME.md",
+     "migdalei/demo/paredes/index.html",
      "migdalei/demo/productos/ACE40320203-tirador.jpg",
      "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
      "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
@@ -264,12 +268,14 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 57197518
+    "bytes": 58620121
    },
    "es": {
     "files": [
      "migdalei/demo/LEEME.md",
      "migdalei/demo/index.html",
+     "migdalei/demo/paredes/LEEME.md",
+     "migdalei/demo/paredes/index.html",
      "migdalei/demo/productos/ACE40320203-tirador.jpg",
      "migdalei/demo/productos/ACE40520200-sos-dr-vertical.png",
      "migdalei/demo/productos/ACE41010109-luz-pasillo.png",
@@ -321,7 +327,7 @@
      "migdalei/tour360/p_puerta01.jpg",
      "migdalei/tour360/p_rack.jpg"
     ],
-    "bytes": 57369611
+    "bytes": 58792214
    }
   }
  },
