@@ -28,9 +28,10 @@ Dirección pública: https://alexjusid-jpg.github.io/planos/ (no indexada: `robo
    carpetas, decirle a Alex exactamente qué y por qué, y esperar su "sí". Esto incluye versiones
    viejas (`yoseftal`, `yoseftal_rev05`, `yoseftal_ex1`, `yoseftal_ex2`): son historial.
    Nada de `git push --force` ni de reescribir el historial.
-7. **Explicarle a Alex en español simple, paso a paso.** Frases cortas, sin jerga técnica
-   (o explicada en una línea), pasos numerados cuando haya que hacer algo, y al final un resumen
-   de qué cambió y cómo verlo/usarlo.
+7. **Explicarle a Alex en español simple.** Frases cortas, sin jerga técnica (o explicada en
+   una línea). Cuando Alex tenga que hacer algo, darle **un paso por mensaje** y esperar a que
+   lo haga antes de dar el siguiente. Al terminar un trabajo, un resumen de qué cambió y cómo
+   verlo/usarlo.
 
 ## Nombres exactos de los proyectos
 
@@ -55,7 +56,8 @@ Si se agrega un proyecto, sumarlo a esta tabla.
   - con carpetas `es/`, `en/`, `he/` (una página por idioma), p. ej. `yoseftal_rev08`, `migdalei`;
   - una sola `index.html` con selector de idioma interno (textos en un objeto de traducciones),
     p. ej. `nesher`, `baana_karmiel`.
-  Cada proyecto tiene un `LEEME.md` o `README` con qué hay y cómo se modifica.
+  `migdalei`, `migdalei/demo`, `nesher` y `baana_karmiel` tienen un `LEEME.md` (o uno por idioma)
+  con qué hay y cómo se modifica; las carpetas de Yoseftal no tienen.
 - `covers/` — portadas "Plano de <Proyecto>" (HTML + PDF), "Mis links" y la guía.
 - `solicitud/` — formulario para pedir un plano; envía a Google Drive con
   `tools/apps_script/Code.gs` (instrucciones en `tools/apps_script/INSTRUCCIONES.md`).
