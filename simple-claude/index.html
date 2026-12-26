@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Claude</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Simple Claude"><meta name="theme-color" content="#ffffff">
+<meta name="claude:search" content="App de aprendizaje con 44 lecciones cortas sobre inteligencia artificial y Claude, en español, inglés y hebreo. Se avanza por una ruta de 6 módulos con tarjetas, un quiz por módulo, insignias, glosario, puntos y racha de días. Fondo blanco, naranja y una mascota chispa simpática. Parecida a apps de microaprendizaje tipo Duolingo o Educly.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, simple, como para un chico de 10 años
+   IDEA: un mapa de viaje con paradas: cada lección es una parada del camino
+   PICTURE: Chispi, la mascota chispa, y el camino de lecciones
+   COLOUR and TYPE: blanco, tinta azul noche, naranja chispa, turquesa de apoyo; Nunito / Rubik (hebreo)
+   LAYOUT: una columna tipo celular (máx 520px), barra de pestañas abajo */
+:root{color-scheme:light;--bg:#fff;--ink:#1d2433;--mut:#5d6577;--or:#ef6a2c;--or2:#fff1e8;--tq:#14a39a;--tq2:#e5f6f4;--line:#ece7e2;--sh:0 6px 20px rgba(29,36,51,.08)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.5 Nunito,Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+[dir=rtl] body{font-family:Rubik,Nunito,system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0 0 8px;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px;max-width:520px;margin:0 auto}
+.top b{font-weight:900;font-size:19px;flex:1}
+.pill{display:flex;align-items:center;gap:5px;background:var(--or2);color:var(--or);font-weight:800;border-radius:99px;padding:5px 11px;font-size:15px}
+.langs{display:flex;gap:4px}
+.langs button{min-width:44px;min-height:36px;border-radius:10px;font-weight:800;font-size:14px;color:var(--mut);border:1.5px solid var(--line)}
+.langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+<header class="top">
+  <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#chispi"/></svg>
+  <b>Simple Claude</b>
+  <span class="pill" title="racha">🔥 <span id="stk">0</span></span>
+  <div class="langs" id="langs"></div>
+</header>
+<style>
+.les small{flex:none;color:var(--mut);font-size:13px}.les.lock{opacity:.55}.les.qz{background:var(--or2)}
+.lbody h4{font-size:17px;margin:18px 0 6px;font-weight:900}.tx{font-size:17px}.tx p{margin:0 0 12px}.tx ul,.tx ol{margin:0 0 14px;padding-inline-start:24px}.tx li{margin:7px 0}
+.card{flex:none}.card p{margin:0}.lead{font-weight:700;font-size:20px}.card.tq{background:var(--tq2)}.card .cp{margin:0}
+.rows{display:grid;gap:10px;margin:0 0 14px}.row{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px}.row>div+div{margin-top:4px}.rh{font-weight:900}.row small{display:block;color:var(--tq);font-size:13px}
+.cp{background:#fff;border:2px dashed var(--or);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:16px}.cp span{display:block}.row .cp{border:0;padding:0;margin:6px 0 0}
+.cb{margin-top:8px;min-height:44px;padding:6px 18px;border-radius:99px;background:var(--or);background:#c8501a;color:#fff;font-weight:800;font-size:15px}
+.opt.sel{border-color:var(--or);background:var(--or2)}.lfoot{display:flex;gap:10px;position:sticky;bottom:0;background:#fff}.lfoot #prev{flex:none;min-height:60px;padding:0 20px;border-radius:99px;border:2px solid var(--line);font-weight:800}
+.win{flex:1}.win p{margin:0}.bg{font-weight:900;font-size:22px}
+.mock{margin:0 0 16px}.mock figcaption{font-size:13px;color:var(--mut);margin-top:6px}.ph{border:3px solid var(--ink);border-radius:24px;padding:14px;font-size:14px;font-weight:700}.ph p{margin:0 0 8px;padding:9px 12px;border-radius:14px;max-width:85%;font-weight:600}.me{background:var(--or2);margin-inline-start:auto!important}.cl{background:#f3f4f6}.cl u{display:block;color:var(--or);font-weight:800;margin-top:6px;text-decoration:none}
+.zi{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:16px;padding:9px 12px}.zi i{font-style:normal;font-size:18px}.zi i:first-of-type{margin-inline-start:auto}.mn .hi,.zi i.hi{outline:3px solid var(--or);border-radius:10px;padding:2px 8px;margin:0}.mn{display:grid;gap:8px;margin-bottom:12px;padding:10px;border:1.5px solid var(--line);border-radius:14px;width:fit-content}.mn span{padding:3px 8px}
+.z{display:grid;grid-template-columns:38% 1fr;gap:10px;min-height:210px}.zs{background:var(--tq2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}.zs em{margin-top:auto;font-style:normal;display:flex;flex-direction:column;gap:6px}.zc{display:flex;flex-direction:column;justify-content:space-between}.zc>span{display:flex;gap:8px;align-items:center;padding:10px}.zi{flex-wrap:wrap}.z b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c8501a;color:#fff;flex:none}
+#v-glo h2,#v-prog h2{font-size:28px;font-weight:900;margin-top:6px}#gq,#incode,#code{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--ink);background:#fff}dl{margin:14px 0}dl div{padding:12px 0;border-bottom:1.5px solid var(--line)}dt{font-weight:900}dd{margin:2px 0 0;color:var(--mut)}dd i{display:block;font-size:15px}
+.bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bdg div{text-align:center;font-weight:800;font-size:14px;border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;color:var(--mut)}.bdg .got{background:var(--or2);color:var(--ink)}.bdg span{display:block;font-size:28px}
+.prog h3{font-size:19px;margin:24px 0 10px}.fr{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:20px;font-weight:700}.fr input{width:24px;height:24px;accent-color:#c8501a}details{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px}summary{font-weight:800;min-height:32px;cursor:pointer}
+.tabs button.on,.lbody small,.mod header small,.pill,.tag{color:#c8501a}
+@media(max-width:430px){.top{gap:7px;padding:10px 12px}.top b{font-size:16px;white-space:nowrap}.langs button{min-width:38px}.pill{padding:5px 8px}}
+[dir=rtl] .cta span[aria-hidden]{transform:scaleX(-1)}.row ol{margin:4px 0 0}
+@media(max-width:360px){.top svg{display:none}}
+@media(max-width:1px){.top{gap:6px;padding:10px}.top b{font-size:16px}.langs button{min-width:38px}}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="gb" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffb36b"/><stop offset=".6" stop-color="#ef6a2c"/><stop offset="1" stop-color="#cf4f16"/></radialGradient>
+    <symbol id="chispi" viewBox="0 0 64 64">
+      <path d="M32 3l6 9 10-4-1 11 10 4-7 8 7 8-10 4 1 11-10-4-6 9-6-9-10 4 1-11-10-4 7-8-7-8 10-4-1-11 10 4z" fill="url(#gb)"/>
+      <ellipse cx="32" cy="35" rx="15" ry="13" fill="#fff"/>
+      <circle cx="26" cy="33" r="3.6" fill="#1d2433"/><circle cx="38" cy="33" r="3.6" fill="#1d2433"/>
+      <circle cx="27.2" cy="31.8" r="1.2" fill="#fff"/><circle cx="39.2" cy="31.8" r="1.2" fill="#fff"/>
+      <path d="M27 40q5 4 10 0" stroke="#1d2433" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="21" cy="39" r="2.2" fill="#ffb8a0"/><circle cx="43" cy="39" r="2.2" fill="#ffb8a0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+.hero{text-align:center;padding-top:6px}
+.tag{display:inline-block;border:1.5px solid var(--or);color:var(--or);border-radius:99px;padding:4px 14px;font-weight:800;font-size:14px;margin-bottom:10px}
+.hero h1{font-size:clamp(34px,9vw,46px);font-weight:900}
+.hero p{color:var(--mut);margin:0 auto 14px;max-width:34ch}
+.mascot{width:150px;height:150px;margin:4px auto 6px;display:block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--sh);margin:10px 0 18px}
+.stats div{padding:12px 6px;text-align:center}
+.stats div+div{border-inline-start:1.5px solid var(--line)}
+.stats b{display:block;font-size:26px;font-weight:900}
+.stats small{color:var(--mut);font-size:13px}
+.cta{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:60px;border-radius:99px;background:linear-gradient(180deg,#ff8a4a,var(--or));color:#fff;font-weight:900;font-size:19px;box-shadow:0 6px 0 #c9521a,0 12px 24px rgba(239,106,44,.3)}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #c9521a}
+.resume{margin-top:20px;border-radius:20px;background:var(--tq2);padding:16px;display:flex;gap:14px;align-items:center;text-align:start;width:100%}
+.resume .ic{flex:none;width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:28px}
+.resume small{color:var(--tq);font-weight:800;font-size:13px}
+.resume b{display:block;font-size:18px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--tq);border-radius:99px;transition:width .4s}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
+</style>
+<main id="v-home" class="wrap">
+  <section class="hero">
+    <span class="tag" id="tag"></span>
+    <h1>Simple Claude</h1>
+    <p data-t="sub"></p>
+    <svg class="mascot" viewBox="0 0 64 64" role="img" aria-label="Chispi"><use href="#chispi"/></svg>
+    <div class="stats">
+      <div><b>6</b><small data-t="mods"></small></div>
+      <div><b id="nl">44</b><small data-t="less"></small></div>
+      <div><b id="xp">0</b><small>XP</small></div>
+    </div>
+    <button class="cta" id="go"><span id="golab"></span> <span aria-hidden="true">→</span></button>
+    <button class="resume" id="resume"></button>
+    <p class="note" data-t="indep"></p>
+  </section>
+</main>
+
+<style>
+.path h2{font-size:28px;font-weight:900;margin-top:6px}
+.mod{border:1.5px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+.mod header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.mod header .ic{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:var(--or2)}
+.mod header small{color:var(--or);font-weight:800;font-size:13px}
+.mod header b{display:block;font-size:19px;line-height:1.2}
+.les{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border-radius:16px;padding:8px 12px;text-align:start;margin-top:6px;background:#fafafa}
+.les .dot{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#fff;border:2.5px solid var(--line);color:var(--mut)}
+.les.open .dot{border-color:var(--or);color:var(--or)}
+.les.done .dot{background:var(--tq);border-color:var(--tq);color:#fff}
+.les.lock{opacity:.5;cursor:not-allowed}
+.les span{flex:1;font-weight:700}
+</style>
+<main id="v-path" class="wrap path hide">
+  <h2 data-t="route"></h2>
+  <div id="mods"></div>
+</main>
+
+<main id="v-glo" class="wrap hide"><h2 data-t="glo"></h2><input id="gq" type="search" autocomplete="off"><dl id="gl"></dl></main>
+<style>
+.prog h2{font-size:28px;font-weight:900;margin-top:6px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.big div{border-radius:18px;padding:16px;background:var(--or2)}
+.big div:nth-child(2){background:var(--tq2)}
+.big b{display:block;font-size:32px;font-weight:900}
+.mrow{margin:12px 0}
+.mrow div{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+.mrow small{color:var(--mut);white-space:nowrap}
+.reset{margin-top:24px;color:var(--mut);text-decoration:underline;font-size:14px;min-height:44px}
+</style>
+<main id="v-prog" class="wrap prog hide">
+  <h2 data-t="prog"></h2>
+  <div class="big"><div><b id="pxp">0</b><span>XP</span></div><div><b id="pstk">0</b><span data-t="days"></span></div></div>
+  <div id="mrows"></div>
+  <h3 data-t="badges"></h3><div class="bdg" id="bdg"></div>
+  <label class="fr"><input type="checkbox" id="free"><span data-t="free"></span></label>
+  <details><summary data-t="move"></summary><p data-t="move1"></p><input id="code" dir="ltr" readonly aria-label="code"><button class="cb" id="cpc" data-t="copy"></button><p data-t="move2"></p><input id="incode" dir="ltr" autocomplete="off" aria-label="code"><button class="cb" id="ldb" data-t="load"></button><p id="ldm" aria-live="polite"></p></details>
+  <button class="reset" id="reset" data-t="reset"></button>
+  <p class="note" data-t="local"></p>
+</main>
+
+<style>
+.lesson{position:fixed;inset:0;background:#fff;z-index:20;display:flex;flex-direction:column;overflow:auto}
+.lhead{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:560px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border-radius:12px;font-size:24px;color:var(--mut)}
+.lhead .bar{flex:1;margin:0;height:14px}
+.lhead .bar i{background:var(--or)}
+.lbody{flex:1;max-width:560px;width:100%;margin:0 auto;padding:8px 20px 20px;display:flex;flex-direction:column}
+.lbody small{color:var(--or);font-weight:800}
+.lbody h3{font-size:26px;font-weight:900;margin:4px 0 14px}
+.card{border-radius:22px;background:var(--or2);padding:22px;font-size:19px;line-height:1.55;flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;animation:in .3s ease}
+.card .ex{background:#fff;border-radius:14px;padding:12px 14px;font-size:16px;color:var(--mut);border-inline-start:4px solid var(--tq)}
+@keyframes in{from{transform:translateY(10px)}}
+.opts{display:grid;gap:10px;margin:6px 0}
+.opt{min-height:56px;border-radius:16px;border:2px solid var(--line);padding:10px 16px;text-align:start;font-weight:700;font-size:17px;background:#fff}
+.opt.ok{border-color:var(--tq);background:var(--tq2)}
+.opt.no{border-color:#e24b4b;background:#fdeaea}
+.fb{font-weight:800;min-height:28px;margin:6px 0}
+.lfoot{max-width:560px;width:100%;margin:0 auto;padding:12px 20px 24px}
+.cta[disabled]{background:#d9dce2;box-shadow:0 6px 0 #b9bdc6;cursor:not-allowed}
+.win{text-align:center;justify-content:center}
+.win svg{width:140px;height:140px;margin:0 auto}
+</style>
+<div class="lesson hide" id="lesson" role="dialog" aria-modal="true">
+  <div class="lhead"><button class="x" id="close" aria-label="close">✕</button><div class="bar"><i id="lbar" style="width:0"></i></div></div>
+  <div class="lbody" id="lbody"></div>
+  <div class="lfoot"><button id="prev" class="hide" data-t="prev"></button><button class="cta" id="next"></button></div>
+</div>
+
+<style>
+.tabs{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1.5px solid var(--line);display:flex;justify-content:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;max-width:173px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:13px;color:var(--mut)}
+.tabs button i{font-style:normal;font-size:22px}
+.tabs button.on{color:var(--or)}
+</style>
+<nav class="tabs" id="tabs">
+  <button data-v="home" class="on"><i>🏠</i><span data-t="home"></span></button>
+  <button data-v="path"><i>🗺️</i><span data-t="route"></span></button>
+  <button data-v="glo"><i>📖</i><span data-t="glo"></span></button>
+  <button data-v="prog"><i>📊</i><span data-t="prog"></span></button>
+</nav>
+
+<script>
+{
+const DEMO=true;
+const UI={
+es:{tag:"Curso completo, paso a paso",tagd:"Muestra gratis: Módulo 1",sub:"Aprendé a usar Claude e IA en lecciones cortas. Fácil, paso a paso, como para un chico de 10 años.",mods:"módulos",less:"lecciones",cont:"Continuar viaje",start:"Empezar",route:"Mi ruta",prog:"Progreso",home:"Inicio",glo:"Glosario",days:"días de racha",resume:"Seguí donde lo dejaste",alldone:"¡Terminaste todo el curso!",demodone:"¡Terminaste la muestra gratis!",mod:"Módulo",next:"Siguiente",prev:"Atrás",check:"Comprobar",finish:"Terminar",quiz:"Quiz del módulo",qn:"Pregunta",ok:"¡Muy bien!",no:"Casi. La correcta está en verde.",win:"¡Lección completa!",winp:"Ganaste 20 XP. Chispi está orgulloso.",again:"Lección repasada.",back:"Volver a la ruta",reset:"Borrar mi progreso",sure:"Tocá otra vez para confirmar",local:"Tu progreso se guarda solo en este aparato.",min:"min",h1:"La idea",h2:"Mirá cómo se hace",h3:"Hacelo vos",h4:"Qué conseguiste",ex:"Ejemplo de la vida real",words:"Palabras nuevas",copy:"Copiar",copied:"¡Copiado!",nocopy:"Dejá el dedo apretado sobre el texto para copiarlo",pass:"¡Aprobaste! Insignia ganada:",fail:"Te faltó poco. Necesitás 4 de 5.",retry:"Intentar otra vez",score:"Resultado",badges:"Insignias",free:"Abrir todas las lecciones, sin orden",move:"Pasar mi progreso a otro aparato",move1:"1. En este aparato, copiá tu código:",move2:"2. En el otro aparato, abrí la app, pegá el código acá y tocá Cargar:",load:"Cargar",loaded:"¡Listo! Progreso cargado.",bad:"Ese código no sirve. Copialo completo.",search:"Buscar una palabra",soon:"En la versión completa",indep:"Curso independiente. No es un curso oficial de Anthropic. Claude es una marca de Anthropic.",mockn:"Dibujo de ejemplo. Los botones reales pueden cambiar de lugar.",m:["Escribí tu pedido","Conversación","Chats y proyectos","Tu perfil"],you:"Escribí un mensaje: la entrega se atrasa 2 días.",ans:"Hola, te aviso que la entrega se atrasa 2 días. Llega el jueves. Gracias por la paciencia.",sh:"Más corto",ans2:"Hola, la entrega llega el jueves, 2 días más tarde. ¡Gracias!",files:"Archivos",photos:"Fotos",cam:"Cámara",none:"No hay palabras con ese texto."},
+en:{tag:"Full course, step by step",tagd:"Free sample: Module 1",sub:"Learn Claude and AI in short lessons. Easy, step by step, simple enough for a 10-year-old.",mods:"modules",less:"lessons",cont:"Continue journey",start:"Start",route:"My path",prog:"Progress",home:"Home",glo:"Glossary",days:"day streak",resume:"Pick up where you left off",alldone:"You finished the whole course!",demodone:"You finished the free sample!",mod:"Module",next:"Next",prev:"Back",check:"Check",finish:"Finish",quiz:"Module quiz",qn:"Question",ok:"Great job!",no:"Almost. The right one is in green.",win:"Lesson complete!",winp:"You earned 20 XP. Chispi is proud.",again:"Lesson reviewed.",back:"Back to my path",reset:"Erase my progress",sure:"Tap again to confirm",local:"Your progress is saved only on this device.",min:"min",h1:"The idea",h2:"See how it's done",h3:"Your turn",h4:"What you achieved",ex:"Real-life example",words:"New words",copy:"Copy",copied:"Copied!",nocopy:"Press and hold the text to copy it",pass:"You passed! Badge earned:",fail:"So close. You need 4 out of 5.",retry:"Try again",score:"Score",badges:"Badges",free:"Open all lessons, in any order",move:"Move my progress to another device",move1:"1. On this device, copy your code:",move2:"2. On the other device, open the app, paste the code here and tap Load:",load:"Load",loaded:"Done! Progress loaded.",bad:"That code doesn't work. Copy all of it.",search:"Search for a word",soon:"In the full version",indep:"Independent course. Not an official Anthropic course. Claude is a trademark of Anthropic.",mockn:"Example drawing. The real buttons may be in a different place.",m:["Write your request","Conversation","Chats and projects","Your profile"],you:"Write a message: the delivery is 2 days late.",ans:"Hi, I wanted to let you know the delivery is running 2 days late. It arrives Thursday. Thanks for your patience.",sh:"Shorter",ans2:"Hi, the delivery arrives Thursday, 2 days late. Thank you!",files:"Files",photos:"Photos",cam:"Camera",none:"No words match that text."},
+he:{tag:"קורס מלא, צעד אחר צעד",tagd:"דוגמה חינם: מודול 1",sub:"לומדים Claude ובינה מלאכותית בשיעורים קצרים. קל, צעד אחר צעד, פשוט כמו לילד בן 10.",mods:"מודולים",less:"שיעורים",cont:"להמשיך במסע",start:"להתחיל",route:"המסלול שלי",prog:"התקדמות",home:"בית",glo:"מילון",days:"ימי רצף",resume:"להמשיך מאיפה שעצרתם",alldone:"סיימתם את כל הקורס!",demodone:"סיימתם את הדוגמה חינם!",mod:"מודול",next:"הבא",prev:"חזרה",check:"לבדוק",finish:"לסיים",quiz:"חידון המודול",qn:"שאלה",ok:"כל הכבוד!",no:"כמעט. התשובה הנכונה בירוק.",win:"השיעור הושלם!",winp:"קיבלתם 20 XP. צ'יספי גאה בכם.",again:"חזרתם על השיעור.",back:"חזרה למסלול",reset:"למחוק את ההתקדמות",sure:"לגעת שוב כדי לאשר",local:"ההתקדמות נשמרת רק במכשיר הזה.",min:"דק'",h1:"הרעיון",h2:"איך עושים את זה",h3:"עכשיו אתם",h4:"מה השגתם",ex:"דוגמה מהחיים",words:"מילים חדשות",copy:"להעתיק",copied:"הועתק!",nocopy:"לחצו לחיצה ארוכה על הטקסט כדי להעתיק",pass:"עברתם! קיבלתם תג:",fail:"כמעט. צריך 4 מתוך 5.",retry:"לנסות שוב",score:"תוצאה",badges:"תגים",free:"לפתוח את כל השיעורים, בלי סדר",move:"להעביר את ההתקדמות למכשיר אחר",move1:"1. במכשיר הזה, העתיקו את הקוד:",move2:"2. במכשיר השני, פתחו את האפליקציה, הדביקו כאן את הקוד וגעו בטעינה:",load:"טעינה",loaded:"מוכן! ההתקדמות נטענה.",bad:"הקוד לא תקין. העתיקו את כולו.",search:"לחפש מילה",soon:"בגרסה המלאה",indep:"קורס עצמאי. לא קורס רשמי של Anthropic. ‏Claude הוא סימן מסחר של Anthropic.",mockn:"ציור לדוגמה. הכפתורים האמיתיים יכולים להיות במקום אחר.",m:["לכתוב את הבקשה","השיחה","צ'אטים ופרויקטים","הפרופיל"],you:"תכתוב הודעה: המשלוח מתעכב ביומיים.",ans:"שלום, רציתי לעדכן שהמשלוח מתעכב ביומיים. הוא יגיע ביום חמישי. תודה על הסבלנות.",sh:"יותר קצר",ans2:"שלום, המשלוח יגיע ביום חמישי, באיחור של יומיים. תודה!",files:"קבצים",photos:"תמונות",cam:"מצלמה",none:"אין מילים עם הטקסט הזה."}};
+/* Contenido: D[idioma][módulo] = {t título, b insignia, L lecciones, q quiz [pregunta,[opciones],correcta], g glosario} */
+const D={"es":[{"t":"Fundamentos: conocer a Claude","b":"Primeros pasos","L":[{"t":"¿Qué es Claude? La IA explicada fácil","m":5,"i":"<p>Claude es un ayudante que escribe, lee y piensa con vos, y que contesta en segundos.<\/p>","e":"<p>Imaginá un vecino que leyó muchísimos libros y nunca se cansa. Le preguntás \"¿cómo le escribo a un cliente que me pagó tarde?\" y en 10 segundos te da un email listo. Ese vecino es Claude.<\/p><p>Claude es una IA (inteligencia artificial). Eso quiere decir que es un programa que aprendió a entender y escribir texto, leyendo muchísimo. No es una persona y no tiene sentimientos como nosotros, pero conversa de forma muy natural.<\/p><p>Lo hizo una empresa que se llama Anthropic. Hay otras IA parecidas, como ChatGPT o Gemini. Este curso es sobre Claude.<\/p>","h":"<p>Qué puede hacer Claude por vos, con ejemplos:<\/p><div class=\"rows\"><div class=\"row\"><div class=\"rh\">\"Escribí un email para pedir un presupuesto\"<\/div><div><small>Te da<\/small> Un email listo para copiar<\/div><\/div><div class=\"row\"><div class=\"rh\">Una foto de un recibo<\/div><div><small>Te da<\/small> Los datos del recibo en una tabla<\/div><\/div><div class=\"row\"><div class=\"rh\">Un PDF largo<\/div><div><small>Te da<\/small> Un resumen en 5 puntos<\/div><\/div><div class=\"row\"><div class=\"rh\">\"Explicame qué es una hipoteca como a un chico de 10 años\"<\/div><div><small>Te da<\/small> Una explicación simple con ejemplos<\/div><\/div><div class=\"row\"><div class=\"rh\">\"Traducí esto al inglés y al hebreo\"<\/div><div><small>Te da<\/small> El texto en los dos idiomas<\/div><\/div><\/div>","d":"<p>Pensá en 3 cosas que hacés cada semana y que te llevan tiempo: un email, una lista, una cuenta. Anotalas. En la lección 1.4 le vas a pedir a Claude la primera.<\/p>","g":"<p>Sabés qué es Claude y tenés 3 tareas reales para probarlo.<\/p>","w":"<ul><li><b>IA (inteligencia artificial):<\/b> programa que entiende y escribe texto como una persona.<\/li><li><b>Anthropic:<\/b> la empresa que hizo a Claude.<\/li><\/ul>"},
+{"t":"Abrir tu cuenta y elegir plan","m":6,"i":"<p>Para usar Claude necesitás una cuenta, y podés empezar gratis.<\/p>","e":"<p>Es como un gimnasio con pase gratis: podés entrar y usar las máquinas, pero con horario limitado. Si pagás la cuota, usás más tiempo y más máquinas.<\/p>","h":"<div class=\"rows\"><div class=\"row\"><div class=\"rh\">iPhone y iPad<\/div><div><small>Pasos<\/small> <ol><li>Abrí la App Store.<\/li><li>Buscá \"Claude\".<\/li><li>Bajá la app de Anthropic.<\/li><li>Abrila y entrá con tu email o con tu cuenta de Google o Apple.<\/li><\/ol><\/div><\/div><div class=\"row\"><div class=\"rh\">PC<\/div><div><small>Pasos<\/small> <ol><li>Abrí el navegador (Chrome, Edge).<\/li><li>Entrá a claude.ai.<\/li><li>Entrá con tu email o con tu cuenta de Google.<\/li><li>Si querés, bajá también la app de escritorio desde la misma página.<\/li><\/ol><\/div><\/div><\/div><p><b>Los planes:<\/b><\/p><div class=\"rows\"><div class=\"row\"><div class=\"rh\">Gratis (Free)<\/div><div><small>Para quién<\/small> Para probar y para uso de vez en cuando<\/div><div><small>Precio<\/small> Gratis<\/div><\/div><div class=\"row\"><div class=\"rh\">Pro<\/div><div><small>Para quién<\/small> Para quien lo usa todos los días<\/div><div><small>Precio<\/small> Unos 20 dólares por mes<\/div><\/div><div class=\"row\"><div class=\"rh\">Max<\/div><div><small>Para quién<\/small> Para quien lo usa muchísimo, todo el día<\/div><div><small>Precio<\/small> Desde 100 dólares por mes<\/div><\/div><div class=\"row\"><div class=\"rh\">Team / Enterprise<\/div><div><small>Para quién<\/small> Para empresas con varios usuarios<\/div><div><small>Precio<\/small> Se paga por persona; ver la página oficial<\/div><\/div><\/div><p>Precios vistos en diciembre de 2026, sin impuestos. Pueden cambiar: revisalos en claude.com/pricing.<\/p><p>Consejo: empezá con el plan gratis. Si en una semana te quedás sin uso varias veces, ahí pensá en pasar a Pro.<\/p>","d":"<p>Bajá la app en tu celular y entrá con tu cuenta. Si ya tenés cuenta, entrá en la PC también y fijate que tus chats aparecen en los dos lados.<\/p>","g":"<p>Tenés tu cuenta lista en el celular y en la PC.<\/p>","w":"<ul><li><b>Plan:<\/b> tipo de cuenta; cada uno da más o menos uso.<\/li><li><b>App de escritorio (desktop app):<\/b> programa de Claude que se instala en la PC.<\/li><\/ul>"},
+{"t":"La pantalla de Claude en iPhone, iPad y PC","m":7,"i":"<p>La pantalla de Claude tiene 4 zonas: donde escribís, donde leés la respuesta, la lista de chats y la configuración.<\/p>","e":"<p>Es como WhatsApp: abajo escribís, arriba ves la conversación, y en un costado tenés la lista de chats.<\/p>","h":"<div class=\"rows\"><div class=\"row\"><div class=\"rh\">Caja de texto (abajo)<\/div><div><small>Para qué sirve<\/small> Escribir tu pedido. Al lado está el clip o el \"+\" para adjuntar fotos y archivos, y el micrófono para dictar.<\/div><\/div><div class=\"row\"><div class=\"rh\">Conversación (centro)<\/div><div><small>Para qué sirve<\/small> Ver lo que escribiste y lo que contesta Claude.<\/div><\/div><div class=\"row\"><div class=\"rh\">Menú lateral<\/div><div><small>Para qué sirve<\/small> Chats anteriores, Proyectos y Artefactos (lo vemos en la lección 1.6 y en el Módulo 4).<\/div><\/div><div class=\"row\"><div class=\"rh\">Tu perfil / configuración<\/div><div><small>Para qué sirve<\/small> Cambiar idioma, ver tu plan, prender o apagar la memoria.<\/div><\/div><\/div><p><b>Diferencias entre equipos:<\/b><\/p><ul><li><b>iPhone:<\/b> el menú lateral se abre tocando el ícono de arriba a la izquierda. Ideal para dictar con la voz.<\/li><li><b>iPad:<\/b> igual que el iPhone, pero con más espacio. Se puede usar con teclado.<\/li><li><b>PC:<\/b> el menú suele estar siempre a la vista. Es más cómodo para documentos largos, planillas y conectar otras apps.<\/li><\/ul><p>Algunas funciones nuevas llegan primero a la PC. Si algo no lo encontrás en el celular, probá en la PC.<\/p>","d":"<p>Abrí Claude y encontrá estas 4 cosas: el botón para chat nuevo, el clip o \"+\" para adjuntar, el micrófono y tu perfil. Tocá cada uno sin miedo: no se rompe nada.<\/p>","g":"<p>Te movés por la pantalla de Claude sin perderte.<\/p>","w":"<ul><li><b>Chat:<\/b> una conversación con Claude.<\/li><li><b>Menú lateral (sidebar):<\/b> la lista del costado con tus chats y proyectos.<\/li><\/ul>"},
+{"t":"Tu primera conversación","m":5,"i":"<p>Le escribís a Claude como le escribirías a una persona, y le podés pedir que corrija lo que no te gusta.<\/p>","e":"<p>Es como pedirle algo a un empleado nuevo: le decís qué necesitás, mirás lo que hizo, y le decís \"más corto\" o \"más amable\".<\/p>","h":"<ol><li>Tocá \"chat nuevo\".<\/li><li>Escribí tu pedido. Ejemplo: \"Escribí un mensaje corto para avisarle a mi cliente que la entrega se atrasa 2 días.\"<\/li><li>Mandalo con la flecha.<\/li><li>Leé la respuesta. Si no te gusta, escribí: \"Más corto\" o \"Más simple\" o \"Más formal\".<\/li><li>Para copiar: tocá el botón de copiar debajo de la respuesta, o dejá el dedo apretado sobre el texto.<\/li><li>Para adjuntar una foto: tocá el clip o \"+\", elegí la foto y escribí qué querés que haga con ella.<\/li><\/ol>","d":"<p>Elegí una de las 3 tareas que anotaste en la lección 1.1 y copiá esto, cambiando lo que está entre corchetes:<\/p><div class=\"cp\"><span>Ayudame con esto: [tu tarea]. Explicámelo simple y dame el resultado listo para usar.<\/span><\/div><p>Después escribí \"más corto\" y mirá cómo cambia.<\/p>","g":"<p>Hiciste tu primera tarea real con Claude y aprendiste a corregirlo.<\/p>","w":"<ul><li><b>Prompt:<\/b> el pedido que le escribís a Claude (lo vemos a fondo en el Módulo 2).<\/li><li><b>Adjuntar:<\/b> sumar una foto o archivo al mensaje.<\/li><\/ul>"},
+{"t":"Tokens y límites: el saldo de Claude","m":6,"i":"<p>Un token es un pedacito de palabra, y es la \"moneda\" con la que Claude mide cuánto trabaja.<\/p>","e":"<p>Como las fichas del lavadero: cada lavado gasta fichas. Un lavado chico gasta pocas; uno grande gasta muchas. Con Claude, un mensaje corto gasta pocos tokens; un PDF de 100 páginas gasta muchos.<\/p>","h":"<ul><li>Cada plan tiene un límite de uso. Cuando lo pasás, Claude te avisa que esperes un rato o que pases a un plan más grande.<\/li><li>Lo que más gasta: archivos largos, chats muy largos, imágenes y pedirle que rehaga todo muchas veces.<\/li><li>Una conversación muy larga también tiene un tope. Si el chat se hace enorme, conviene abrir uno nuevo.<\/li><\/ul><p><b>5 trucos para ahorrar:<\/b><\/p><ol><li>Un tema por chat. Tema nuevo, chat nuevo.<\/li><li>Pedí respuestas cortas: \"en 5 líneas\".<\/li><li>No pegues el mismo archivo varias veces.<\/li><li>Pedí cambios puntuales: \"cambiá solo el punto 3\", no \"hacelo todo de nuevo\".<\/li><li>Para documentos que usás siempre, guardalos en un Proyecto (lección 1.6).<\/li><\/ol>","d":"<p>Pedile algo a Claude dos veces: una sin límite de largo y otra agregando \"en 5 líneas\". Compará qué respuesta te sirve más rápido.<\/p>","g":"<p>Entendés por qué a veces aparece \"llegaste al límite\" y sabés cómo estirar tu uso.<\/p>","w":"<ul><li><b>Token:<\/b> pedacito de palabra; así mide Claude su trabajo.<\/li><li><b>Límite de uso:<\/b> cuánto podés usar Claude en un tiempo, según tu plan.<\/li><\/ul>"},
+{"t":"Memoria y proyectos: que Claude se acuerde","m":7,"i":"<p>La memoria guarda cosas de vos, y los proyectos guardan carpetas de trabajo con sus archivos e instrucciones.<\/p>","e":"<p><b>Memoria<\/b> = el almacenero del barrio que ya sabe que tomás café sin azúcar. No se lo tenés que repetir.<\/p><p><b>Proyecto<\/b> = una carpeta para cada cliente, con sus papeles adentro y una hoja pegada en la tapa que dice \"con este cliente, siempre en inglés y formal\".<\/p>","h":"<p><b>Memoria:<\/b><\/p><ol><li>Entrá a tu perfil o configuración.<\/li><li>Buscá la parte de memoria y fijate que esté prendida.<\/li><li>En un chat podés decir: \"Acordate de que mi negocio se llama [nombre]\". La próxima vez Claude ya lo sabe.<\/li><li>Si querés que se olvide algo: \"Olvidate de [eso]\".<\/li><\/ol><p><b>Proyectos:<\/b><\/p><ol><li>En el menú lateral, tocá \"Proyectos\" y \"nuevo proyecto\".<\/li><li>Ponele nombre. Ejemplo: \"Cliente Pérez\".<\/li><li>Subí los archivos que vas a usar siempre (lista de precios, logo, propuesta anterior).<\/li><li>Escribí las instrucciones. Ejemplo: \"Respondé siempre en español simple. Firmá con mi nombre.\"<\/li><li>Todos los chats que abras dentro del proyecto ya conocen esos archivos e instrucciones.<\/li><\/ol>","d":"<p>Creá un proyecto con el nombre de tu trabajo o de un cliente. Escribí una instrucción y subí un archivo. Después abrí un chat dentro y preguntale: \"¿Qué sabés de este proyecto?\"<\/p>","g":"<p>Claude ya no empieza de cero cada vez: sabe quién sos y con qué trabajás.<\/p>","w":"<ul><li><b>Memoria (Memory):<\/b> lo que Claude guarda de vos entre chats.<\/li><li><b>Proyecto (Project):<\/b> carpeta con chats, archivos e instrucciones propias.<\/li><li><b>Instrucciones:<\/b> reglas fijas que Claude sigue dentro del proyecto.<\/li><\/ul>"},
+{"t":"Lo que Claude hace mal (y cómo darte cuenta)","m":5,"i":"<p>Claude puede equivocarse o inventar un dato con mucha seguridad, así que lo importante siempre se revisa.<\/p>","e":"<p>Es como un GPS: casi siempre acierta, pero a veces te manda por una calle cerrada. No apagás el GPS; mirás la calle antes de doblar.<\/p>","h":"<p><b>Dónde se equivoca más:<\/b><\/p><ul><li>Números, cuentas y fechas.<\/li><li>Noticias muy nuevas o precios de hoy (puede tener información vieja).<\/li><li>Nombres, links y citas exactas: a veces los inventa. A esto se le dice \"alucinar\".<\/li><\/ul><p><b>4 preguntas para revisarlo:<\/b><\/p><ol><li>\"¿De dónde sacaste este dato? Dame el link.\"<\/li><li>\"¿Qué tan seguro estás? Si no sabés, decime que no sabés.\"<\/li><li>\"Revisá la cuenta paso a paso.\"<\/li><li>\"¿Qué parte de tu respuesta puede estar mal?\"<\/li><\/ol><p><b>Regla de oro:<\/b> para salud, plata, leyes o contratos, Claude te ayuda a entender y a preparar preguntas, pero la decisión la confirmás con un profesional.<\/p>","d":"<p>Pedile a Claude una cuenta simple, por ejemplo: \"Si compro 3 cosas de 47,90 y una de 120, ¿cuánto pago?\" Después escribí: \"Revisá la cuenta paso a paso\". Fijate si coincide. (Resultado correcto: 263,70.)<\/p>","g":"<p>Usás Claude con confianza, pero con los ojos abiertos.<\/p>","w":"<ul><li><b>Alucinar (hallucination):<\/b> cuando la IA inventa un dato y lo dice como si fuera cierto.<\/li><li><b>Fuente:<\/b> el lugar de donde sale un dato (una web, un libro, un documento).<\/li><\/ul>"}],"q":[["¿Qué es Claude?",["Una persona que contesta mensajes","Una IA que entiende y escribe texto","Un buscador como Google"],1],["¿Qué es un token?",["Una contraseña","Un pedacito de palabra con el que Claude mide su trabajo","Un tipo de archivo"],1],["Querés que Claude siempre conozca la lista de precios de un cliente. ¿Qué usás?",["Un proyecto con el archivo adentro","Un chat nuevo cada vez","Nada, Claude ya lo sabe"],0],["Te aparece \"llegaste al límite\". ¿Qué te ayuda a ahorrar?",["Pegar el mismo PDF varias veces","Un tema por chat y pedir respuestas cortas","Pedir que rehaga todo de nuevo"],1],["Claude te da un dato con un link. ¿Qué hacés?",["Lo uso sin mirar","Abro el link y reviso que el dato esté ahí","Le pregunto a otra persona si Claude es bueno"],1]],"g":[["IA (inteligencia artificial)","Programa que entiende y escribe texto como una persona <i>Ej.: Claude, ChatGPT, Gemini<\/i>"],["Anthropic","La empresa que hizo a Claude <i>Ej.: Como Apple hizo el iPhone<\/i>"],["Chat","Una conversación con Claude <i>Ej.: Un chat por tema<\/i>"],["Prompt","El pedido que le escribís <i>Ej.: \"Resumí este PDF en 5 puntos\"<\/i>"],["Plan (Free, Pro, Max)","Tipo de cuenta, con más o menos uso <i>Ej.: Empezar con Free<\/i>"],["App de escritorio (desktop app)","Claude instalado en la PC <i>Ej.: Se baja desde claude.ai<\/i>"],["Menú lateral (sidebar)","Lista del costado con chats y proyectos <i>Ej.: Como la lista de chats de WhatsApp<\/i>"],["Adjuntar","Sumar una foto o archivo al mensaje <i>Ej.: La foto de un recibo<\/i>"],["Token","Pedacito de palabra; la moneda de Claude <i>Ej.: Un PDF largo gasta más tokens<\/i>"],["Límite de uso","Cuánto podés usar Claude en un tiempo <i>Ej.: \"Volvé a intentar en un rato\"<\/i>"],["Memoria (Memory)","Lo que Claude guarda de vos <i>Ej.: El nombre de tu negocio<\/i>"],["Proyecto (Project)","Carpeta con chats, archivos e instrucciones <i>Ej.: \"Cliente Pérez\"<\/i>"],["Instrucciones","Reglas fijas dentro de un proyecto <i>Ej.: \"Siempre en español simple\"<\/i>"],["Alucinar (hallucination)","Cuando la IA inventa un dato <i>Ej.: Un link que no existe<\/i>"],["Fuente","De dónde sale un dato <i>Ej.: Una página web oficial<\/i>"]]},
+{"t":"Prompts: pedir bien para recibir bien","b":"Buen pedido","L":[{"t":"Qué es un prompt","m":4},
+{"t":"La fórmula de 4 partes: quién, qué, para quién, cómo","m":7},
+{"t":"Dar ejemplos para que copie el estilo","m":5},
+{"t":"Pedir el formato: tabla, lista, email, paso a paso","m":5},
+{"t":"Corregir sin empezar de cero","m":5},
+{"t":"Tus propios códigos: #CORTO, #HUMANO y más","m":6},
+{"t":"10 prompts listos para copiar","m":8}],"q":[],"g":[]},
+{"t":"Documentos: que Claude lea por vos","b":"Lector rápido","L":[{"t":"Subir archivos: PDF, Word, Excel y fotos","m":5},
+{"t":"Resumir un documento largo","m":6},
+{"t":"Sacar datos a una tabla","m":6},
+{"t":"Comparar dos documentos","m":6},
+{"t":"Leer fotos y capturas de pantalla","m":5},
+{"t":"Revisar un contrato (sin reemplazar al abogado)","m":7},
+{"t":"Cuidar tus datos privados","m":5}],"q":[],"g":[]},
+{"t":"Contenido: escribir y crear con Claude","b":"Buena pluma","L":[{"t":"Emails que suenan a vos","m":6},
+{"t":"Posts para redes sociales","m":6},
+{"t":"Propuestas y presentaciones","m":8},
+{"t":"Manuales y guías paso a paso","m":6},
+{"t":"Traducir a 3 idiomas","m":5},
+{"t":"Imágenes y diseño con Canva","m":7},
+{"t":"Que no suene a robot","m":5}],"q":[],"g":[]},
+{"t":"Productividad y automatización","b":"Piloto automático","L":[{"t":"Conectores: la llave para tus apps","m":6},
+{"t":"Gmail y Google Calendar","m":7},
+{"t":"Google Drive, Docs y Sheets","m":7},
+{"t":"Microsoft 365: Word, Excel, PowerPoint y Outlook","m":7},
+{"t":"Apple: Calendario, Notas, Pages, Numbers y Keynote","m":6},
+{"t":"Tareas programadas: Claude trabaja solo","m":7},
+{"t":"Skills, plugins y agentes","m":8},
+{"t":"MCP explicado fácil","m":6}],"q":[],"g":[]},
+{"t":"Proyectos reales: de la idea al resultado","b":"Simple Claude: graduado","L":[{"t":"Qué es un mockup","m":5},
+{"t":"Tu primera app sin programar","m":10},
+{"t":"Claude Code y GitHub, explicado fácil","m":8},
+{"t":"Caso real: una propuesta comercial completa","m":10},
+{"t":"Caso real: estudio de mercado","m":8},
+{"t":"Caso real: un pequeño negocio con IA","m":8},
+{"t":"Cobrar por tu trabajo: cómo llega la plata","m":8},
+{"t":"Proyecto final","m":15}],"q":[],"g":[]}],"en":[{"t":"Basics: getting to know Claude","b":"First steps","L":[{"t":"What is Claude? AI made easy","i":"<p>Claude is a helper that writes, reads and thinks with you, and answers in seconds.<\/p>","e":"<p>Imagine a neighbor who has read a huge number of books and never gets tired. You ask how to write to a client who paid late, and 10 seconds later you have an email. That neighbor is Claude. It is an AI made by a company called Anthropic. It is not a person.<\/p>","d":"<p>Write down 3 things you do every week that take time. In lesson 1.4 you will ask Claude to do the first one.<\/p>","g":"<p>You know what Claude is and you have 3 real tasks to try.<\/p>","h":"<ul><li>Ask for an email and you get it ready to copy.<\/li><li>Send a photo of a receipt and get the data in a table.<\/li><li>Send a long PDF and get a summary in 5 points.<\/li><li>Ask about something difficult and get a simple explanation with examples.<\/li><\/ul>","w":"<ul><li><b>AI (artificial intelligence):<\/b> a program that understands and writes text like a person<\/li><li><b>Anthropic:<\/b> the company that makes Claude<\/li><\/ul>"},
+{"t":"Open your account and choose a plan","i":"<p>You need an account to use Claude, and you can start for free.<\/p>","e":"<p>It is like a gym with a free pass: you can go in, but with limited hours. If you pay, you get more time and more machines.<\/p>","d":"<p>Install the app on your phone and sign in. Then sign in on your PC and check that your chats appear in both places.<\/p>","g":"<p>Your account is ready on your phone and on your PC.<\/p>","h":"<ul><li>iPhone and iPad: open the App Store, search \"Claude\", install the app made by Anthropic and sign in.<\/li><li>PC: open your browser, go to claude.ai and sign in. You can also download the desktop app.<\/li><li>Free costs 0. Pro is about 20 US dollars a month. Max starts at 100 a month. Prices seen in December 2026, before tax. Check claude.com/pricing.<\/li><li>Start with Free. If you run out of usage several times in one week, then think about Pro.<\/li><\/ul>","w":"<ul><li><b>Plan:<\/b> the type of account; each one gives you more or less usage<\/li><li><b>Desktop app:<\/b> the Claude program you install on a PC<\/li><\/ul>"},
+{"t":"The Claude screen on iPhone, iPad and PC","i":"<p>The screen has 4 areas: where you write, where you read, the chat list and the settings.<\/p>","e":"<p>It is like WhatsApp: you write at the bottom, you see the conversation above, and the chat list is on the side.<\/p>","d":"<p>Open Claude and find 4 things: new chat, the \"+\", the microphone and your profile. Tap them all. Nothing will break.<\/p>","g":"<p>You can move around Claude without getting lost.<\/p>","h":"<ul><li>Text box (bottom): write your request. Next to it are the \"+\" for files and the microphone.<\/li><li>Conversation (center): what you wrote and what Claude answered.<\/li><li>Side menu: past chats, projects and artifacts.<\/li><li>Your profile: language, plan and memory.<\/li><li>On iPhone the side menu opens from the top left corner. On PC it is usually always visible.<\/li><\/ul>","w":"<ul><li><b>Chat:<\/b> one conversation with Claude<\/li><li><b>Sidebar:<\/b> the list on the side with your chats and projects<\/li><\/ul>"},
+{"t":"Your first conversation","i":"<p>You write to Claude the way you write to a person, and you can ask for corrections.<\/p>","e":"<p>It is like a new employee: you say what you need, look at the work, and say \"shorter\" or \"friendlier\".<\/p>","d":"<p>Take one of your 3 tasks from lesson 1.1 and use the prompt above. Then write \"shorter\" and see what changes.<\/p>","g":"<p>You did your first real task with Claude and learned how to correct it.<\/p>","h":"<ul><li>Tap \"new chat\".<\/li><li>Write your request and send it with the arrow.<\/li><li>If you don't like the answer, write \"shorter\", \"simpler\" or \"more formal\".<\/li><li>Use the copy button under the answer to take the text with you.<\/li><\/ul><div class=\"cp\"><span>Help me with this: [your task]. Explain it simply and give me the result ready to use.<\/span><\/div>","w":"<ul><li><b>Prompt:<\/b> the request you write to Claude<\/li><li><b>Attach:<\/b> add a photo or file to your message<\/li><\/ul>"},
+{"t":"Tokens and limits: Claude's fuel","i":"<p>A token is a small piece of a word. It is how Claude measures its work.<\/p>","e":"<p>Like coins at the laundromat: a small wash uses a few, a big wash uses many. A short message uses few tokens. A 100-page PDF uses a lot.<\/p>","d":"<p>Ask Claude the same thing twice, once normally and once adding \"in 5 lines\". Which answer helps you faster?<\/p>","g":"<p>You know why the limit message appears and how to make your usage last.<\/p>","h":"<ul><li>Every plan has a usage limit. When you reach it, Claude tells you to wait or to upgrade.<\/li><li>One topic per chat. New topic, new chat.<\/li><li>Ask for short answers: \"in 5 lines\".<\/li><li>Don't paste the same file again and again.<\/li><li>Ask for small changes: \"change only point 3\".<\/li><\/ul>","w":"<ul><li><b>Token:<\/b> a small piece of a word; the way Claude measures work<\/li><li><b>Usage limit:<\/b> how much you can use Claude in a period of time<\/li><\/ul>"},
+{"t":"Memory and projects: help Claude remember","i":"<p>Memory keeps facts about you. Projects keep folders of work with their files and instructions.<\/p>","e":"<p>Memory is the shopkeeper who knows you take coffee without sugar. A project is one folder per client, with a note on the cover: \"always formal, always in English\".<\/p>","d":"<p>Create a project for your job or a client. Add one instruction and one file. Open a chat inside it and use the prompt above.<\/p>","g":"<p>Claude no longer starts from zero each time.<\/p>","h":"<ul><li>Memory: open your settings and check that it is on. In a chat, say \"Remember that my business is called [name]\".<\/li><li>To erase something, say \"Forget [that]\".<\/li><li>Projects: in the side menu tap \"Projects\" and create a new one. Give it a name.<\/li><li>Upload the files you always use and write your instructions.<\/li><li>Every chat inside the project already knows those files and rules.<\/li><\/ul><div class=\"cp\"><span>What do you know about this project?<\/span><\/div>","w":"<ul><li><b>Memory:<\/b> what Claude keeps about you between chats<\/li><li><b>Project:<\/b> a folder with its own chats, files and instructions<\/li><li><b>Instructions:<\/b> fixed rules Claude follows inside a project<\/li><\/ul>"},
+{"t":"What Claude gets wrong (and how to notice)","i":"<p>Claude can be wrong or invent a fact and sound very sure, so always check what matters.<\/p>","e":"<p>It is like a GPS: almost always right, but sometimes it sends you down a closed street. You keep the GPS on, and you look before you turn.<\/p>","d":"<p>Try the prompt above. The right answer is 263.70.<\/p>","g":"<p>You use Claude with confidence and with your eyes open.<\/p>","h":"<ul><li>Be careful with numbers, dates, today's prices, names, links and exact quotes.<\/li><li>Ask: \"Where did you get this? Give me the link.\"<\/li><li>Ask: \"How sure are you? If you don't know, say so.\"<\/li><li>Ask: \"Check the math step by step.\"<\/li><li>For health, money, laws or contracts, confirm with a professional.<\/li><\/ul><div class=\"cp\"><span>If I buy 3 things at 47.90 and one at 120, how much do I pay? Check the math step by step.<\/span><\/div>","w":"<ul><li><b>Hallucination:<\/b> when AI invents a fact and says it as if it were true<\/li><li><b>Source:<\/b> the place a fact comes from<\/li><\/ul>"}],"q":[["What is Claude?",["A person who answers messages","An AI that understands and writes text","A search engine like Google"],1],["What is a token?",["A password","A small piece of a word that Claude uses to measure its work","A type of file"],1],["You want Claude to always know a client's price list. What do you use?",["A project with the file inside","A new chat every time","Nothing, Claude already knows it"],0],["You see \"you reached your limit\". What helps you save usage?",["Pasting the same PDF several times","One topic per chat and short answers","Asking to redo everything"],1],["Claude gives you a fact with a link. What do you do?",["Use it without looking","Open the link and check that the fact is there","Ask another person if Claude is good"],1]],"g":[["AI (artificial intelligence)","a program that understands and writes text like a person"],["Anthropic","the company that makes Claude"],["Plan","the type of account; each one gives you more or less usage"],["Desktop app","the Claude program you install on a PC"],["Chat","one conversation with Claude"],["Sidebar","the list on the side with your chats and projects"],["Prompt","the request you write to Claude"],["Attach","add a photo or file to your message"],["Token","a small piece of a word; the way Claude measures work"],["Usage limit","how much you can use Claude in a period of time"],["Memory","what Claude keeps about you between chats"],["Project","a folder with its own chats, files and instructions"],["Instructions","fixed rules Claude follows inside a project"],["Hallucination","when AI invents a fact and says it as if it were true"],["Source","the place a fact comes from"]]},
+{"t":"Prompts: ask well to get good answers","b":"Good request","L":[{"t":"What is a prompt"},
+{"t":"The 4-part formula: who, what, for whom, how"},
+{"t":"Give examples so it copies the style"},
+{"t":"Ask for a format: table, list, email, steps"},
+{"t":"Correct without starting over"},
+{"t":"Your own codes: #SHORT, #HUMAN and more"},
+{"t":"10 prompts ready to copy"}],"q":[],"g":[]},
+{"t":"Documents: let Claude read for you","b":"Fast reader","L":[{"t":"Upload files: PDF, Word, Excel and photos"},
+{"t":"Summarize a long document"},
+{"t":"Turn data into a table"},
+{"t":"Compare two documents"},
+{"t":"Read photos and screenshots"},
+{"t":"Review a contract (without replacing the lawyer)"},
+{"t":"Protect your private data"}],"q":[],"g":[]},
+{"t":"Content: write and create with Claude","b":"Good writer","L":[{"t":"Emails that sound like you"},
+{"t":"Posts for social media"},
+{"t":"Proposals and presentations"},
+{"t":"Manuals and step-by-step guides"},
+{"t":"Translate into 3 languages"},
+{"t":"Images and design with Canva"},
+{"t":"Don't sound like a robot"}],"q":[],"g":[]},
+{"t":"Productivity and automation","b":"Autopilot","L":[{"t":"Connectors: the key to your apps"},
+{"t":"Gmail and Google Calendar"},
+{"t":"Google Drive, Docs and Sheets"},
+{"t":"Microsoft 365: Word, Excel, PowerPoint and Outlook"},
+{"t":"Apple: Calendar, Notes, Pages, Numbers and Keynote"},
+{"t":"Scheduled tasks: Claude works by itself"},
+{"t":"Skills, plugins and agents"},
+{"t":"MCP made easy"}],"q":[],"g":[]},
+{"t":"Real projects: from idea to result","b":"Graduate","L":[{"t":"What is a mockup"},
+{"t":"Your first app without programming"},
+{"t":"Claude Code and GitHub made easy"},
+{"t":"Real case: a complete sales proposal"},
+{"t":"Real case: market research"},
+{"t":"Real case: a small business with AI"},
+{"t":"Getting paid for your work"},
+{"t":"Final project"}],"q":[],"g":[]}],"he":[{"t":"היסודות: להכיר את Claude","b":"צעדים ראשונים","L":[{"t":"מה זה Claude? בינה מלאכותית בקלות","i":"<p>Claude הוא עוזר שכותב, קורא וחושב איתך, ועונה תוך שניות.<\/p>","e":"<p>דמיינו שכן שקרא המון ספרים ואף פעם לא מתעייף. שואלים אותו איך לכתוב ללקוח ששילם באיחור, ותוך 10 שניות יש מייל מוכן. השכן הזה הוא Claude. זו בינה מלאכותית של חברת Anthropic. הוא לא בן אדם.<\/p>","d":"<p>כתבו 3 דברים שאתם עושים כל שבוע ולוקחים זמן. בשיעור 1.4 תבקשו מ-Claude את הראשון.<\/p>","g":"<p>אתם יודעים מה זה Claude ויש לכם 3 משימות אמיתיות לנסות.<\/p>","h":"<ul><li>מבקשים מייל ומקבלים אותו מוכן להעתקה.<\/li><li>שולחים תמונה של קבלה ומקבלים את הנתונים בטבלה.<\/li><li>שולחים PDF ארוך ומקבלים סיכום ב-5 נקודות.<\/li><li>שואלים על נושא קשה ומקבלים הסבר פשוט עם דוגמאות.<\/li><\/ul>","w":"<ul><li><b>בינה מלאכותית (AI):<\/b> תוכנה שמבינה וכותבת טקסט כמו בן אדם<\/li><li><b>Anthropic:<\/b> החברה שיצרה את Claude<\/li><\/ul>"},
+{"t":"לפתוח חשבון ולבחור תוכנית","i":"<p>כדי להשתמש ב-Claude צריך חשבון, ואפשר להתחיל בחינם.<\/p>","e":"<p>זה כמו חדר כושר עם כניסה חינם: אפשר להיכנס, אבל לזמן מוגבל. מי שמשלם מקבל יותר זמן ויותר מכשירים.<\/p>","d":"<p>התקינו את האפליקציה בטלפון והתחברו. אחר כך התחברו גם במחשב ובדקו שהצ'אטים מופיעים בשני המקומות.<\/p>","g":"<p>החשבון מוכן בטלפון ובמחשב.<\/p>","h":"<ul><li>אייפון ואייפד: פותחים את App Store, מחפשים Claude, מתקינים את האפליקציה של Anthropic ונכנסים.<\/li><li>מחשב: פותחים דפדפן, נכנסים ל-claude.ai ומתחברים. אפשר גם להוריד את התוכנה למחשב.<\/li><li>Free עולה 0. Pro עולה בערך 20 דולר לחודש. Max מתחיל ב-100 דולר לחודש. המחירים נבדקו בדצמבר 2026, לפני מס. כדאי לבדוק ב-claude.com/pricing.<\/li><li>מתחילים בחינם. אם נגמר השימוש כמה פעמים בשבוע, אז חושבים על Pro.<\/li><\/ul>","w":"<ul><li><b>תוכנית (Plan):<\/b> סוג החשבון; כל אחד נותן יותר או פחות שימוש<\/li><li><b>אפליקציית מחשב (Desktop app):<\/b> התוכנה של Claude שמתקינים במחשב<\/li><\/ul>"},
+{"t":"המסך של Claude באייפון, באייפד ובמחשב","i":"<p>במסך יש 4 אזורים: איפה כותבים, איפה קוראים, רשימת הצ'אטים וההגדרות.<\/p>","e":"<p>זה כמו ואטסאפ: כותבים למטה, רואים את השיחה למעלה, ובצד יש רשימת צ'אטים.<\/p>","d":"<p>פתחו את Claude ומצאו 4 דברים: צ'אט חדש, \"+\", מיקרופון והפרופיל. געו בהם בלי פחד. שום דבר לא יישבר.<\/p>","g":"<p>אתם מסתדרים במסך של Claude בלי ללכת לאיבוד.<\/p>","h":"<ul><li>תיבת הטקסט (למטה): כותבים את הבקשה. לידה יש \"+\" לקבצים ומיקרופון.<\/li><li>השיחה (במרכז): מה שכתבתם ומה ש-Claude ענה.<\/li><li>תפריט צד: צ'אטים קודמים, פרויקטים וארטיפקטים.<\/li><li>הפרופיל שלכם: שפה, תוכנית וזיכרון.<\/li><li>באייפון תפריט הצד נפתח מהפינה למעלה. במחשב הוא בדרך כלל תמיד גלוי.<\/li><\/ul>","w":"<ul><li><b>צ'אט (Chat):<\/b> שיחה אחת עם Claude<\/li><li><b>תפריט צד (Sidebar):<\/b> הרשימה בצד עם הצ'אטים והפרויקטים<\/li><\/ul>"},
+{"t":"השיחה הראשונה שלכם","i":"<p>כותבים ל-Claude כמו שכותבים לבן אדם, ואפשר לבקש תיקונים.<\/p>","e":"<p>זה כמו עובד חדש: אומרים מה צריך, מסתכלים על התוצאה, ואומרים \"יותר קצר\" או \"יותר נחמד\".<\/p>","d":"<p>קחו אחת מ-3 המשימות משיעור 1.1 והשתמשו בפרומפט למעלה. אחר כך כתבו \"יותר קצר\" וראו מה משתנה.<\/p>","g":"<p>עשיתם משימה אמיתית ראשונה עם Claude ולמדתם לתקן אותו.<\/p>","h":"<ul><li>נוגעים ב\"צ'אט חדש\".<\/li><li>כותבים את הבקשה ושולחים עם החץ.<\/li><li>לא אהבתם? כתבו \"יותר קצר\", \"יותר פשוט\" או \"יותר רשמי\".<\/li><li>כפתור ההעתקה נמצא מתחת לתשובה.<\/li><\/ul><div class=\"cp\"><span>תעזור לי עם זה: [המשימה שלי]. תסביר בפשטות ותן לי תוצאה מוכנה לשימוש.<\/span><\/div>","w":"<ul><li><b>פרומפט (Prompt):<\/b> הבקשה שכותבים ל-Claude<\/li><li><b>לצרף (Attach):<\/b> להוסיף תמונה או קובץ להודעה<\/li><\/ul>"},
+{"t":"טוקנים ומגבלות: הדלק של Claude","i":"<p>טוקן הוא חתיכה קטנה של מילה. כך Claude מודד כמה הוא עובד.<\/p>","e":"<p>כמו אסימונים במכבסה: כביסה קטנה עולה מעט, כביסה גדולה עולה הרבה. הודעה קצרה עולה מעט טוקנים. PDF של 100 עמודים עולה הרבה.<\/p>","d":"<p>בקשו אותו דבר פעמיים, פעם רגיל ופעם עם \"ב-5 שורות\". איזו תשובה עוזרת מהר יותר?<\/p>","g":"<p>אתם יודעים למה מופיעה הודעת המגבלה ואיך לחסוך בשימוש.<\/p>","h":"<ul><li>לכל תוכנית יש מגבלת שימוש. כשמגיעים אליה, Claude אומר לחכות או לשדרג.<\/li><li>נושא אחד לכל צ'אט. נושא חדש, צ'אט חדש.<\/li><li>מבקשים תשובות קצרות: \"ב-5 שורות\".<\/li><li>לא מדביקים את אותו קובץ שוב ושוב.<\/li><li>מבקשים שינוי נקודתי: \"תשנה רק את נקודה 3\".<\/li><\/ul>","w":"<ul><li><b>טוקן (Token):<\/b> חתיכה קטנה של מילה; כך Claude מודד עבודה<\/li><li><b>מגבלת שימוש:<\/b> כמה אפשר להשתמש ב-Claude בפרק זמן<\/li><\/ul>"},
+{"t":"זיכרון ופרויקטים: ש-Claude יזכור","i":"<p>הזיכרון שומר עובדות עליכם. פרויקטים שומרים תיקיות עבודה עם קבצים והוראות.<\/p>","e":"<p>זיכרון הוא המוכר במכולת שכבר יודע שאתם שותים קפה בלי סוכר. פרויקט הוא תיקייה לכל לקוח, עם פתק על הכריכה: \"תמיד רשמי, תמיד בעברית\".<\/p>","d":"<p>צרו פרויקט לעבודה או ללקוח. הוסיפו הוראה אחת וקובץ אחד. פתחו בו צ'אט והשתמשו בפרומפט למעלה.<\/p>","g":"<p>Claude כבר לא מתחיל מאפס בכל פעם.<\/p>","h":"<ul><li>זיכרון: פותחים את ההגדרות ובודקים שהוא פועל. בצ'אט אומרים \"תזכור שהעסק שלי נקרא [שם]\".<\/li><li>כדי למחוק: \"תשכח את [זה]\".<\/li><li>פרויקטים: בתפריט הצד נוגעים ב\"פרויקטים\" ויוצרים חדש. נותנים שם.<\/li><li>מעלים את הקבצים הקבועים וכותבים הוראות.<\/li><li>כל צ'אט בתוך הפרויקט כבר מכיר את הקבצים והכללים.<\/li><\/ul><div class=\"cp\"><span>מה אתה יודע על הפרויקט הזה?<\/span><\/div>","w":"<ul><li><b>זיכרון (Memory):<\/b> מה ש-Claude שומר עליכם בין צ'אטים<\/li><li><b>פרויקט (Project):<\/b> תיקייה עם צ'אטים, קבצים והוראות משלה<\/li><li><b>הוראות (Instructions):<\/b> כללים קבועים ש-Claude מקיים בתוך פרויקט<\/li><\/ul>"},
+{"t":"במה Claude טועה (ואיך שמים לב)","i":"<p>Claude יכול לטעות או להמציא נתון ולהישמע בטוח מאוד, לכן תמיד בודקים מה שחשוב.<\/p>","e":"<p>זה כמו GPS: כמעט תמיד צודק, אבל לפעמים שולח לרחוב סגור. לא מכבים את ה-GPS. מסתכלים לפני שפונים.<\/p>","d":"<p>נסו את הפרומפט למעלה. התשובה הנכונה היא 263.70.<\/p>","g":"<p>אתם משתמשים ב-Claude בביטחון ובעיניים פקוחות.<\/p>","h":"<ul><li>להיזהר עם מספרים, תאריכים, מחירים של היום, שמות, קישורים וציטוטים.<\/li><li>לשאול: \"מאיפה הנתון הזה? תן לי קישור.\"<\/li><li>לשאול: \"כמה אתה בטוח? אם אתה לא יודע, תגיד.\"<\/li><li>לבקש: \"תבדוק את החשבון צעד אחר צעד.\"<\/li><li>בבריאות, כסף, חוקים או חוזים, מאשרים עם איש מקצוע.<\/li><\/ul><div class=\"cp\"><span>אם אני קונה 3 דברים ב-47.90 ואחד ב-120, כמה אני משלם? תבדוק את החשבון צעד אחר צעד.<\/span><\/div>","w":"<ul><li><b>הזיה (Hallucination):<\/b> כשהבינה המלאכותית ממציאה נתון ואומרת אותו כאילו הוא נכון<\/li><li><b>מקור:<\/b> המקום שממנו מגיע נתון<\/li><\/ul>"}],"q":[["מה זה Claude?",["אדם שעונה להודעות","בינה מלאכותית שמבינה וכותבת טקסט","מנוע חיפוש כמו גוגל"],1],["מה זה טוקן?",["סיסמה","חתיכה קטנה של מילה, שבה Claude מודד את העבודה","סוג של קובץ"],1],["רוצים ש-Claude תמיד יכיר מחירון של לקוח. במה משתמשים?",["בפרויקט עם הקובץ בפנים","בצ'אט חדש כל פעם","בכלום, Claude כבר יודע"],0],["מופיע \"הגעת למגבלה\". מה עוזר לחסוך?",["להדביק את אותו PDF כמה פעמים","נושא אחד לכל צ'אט ותשובות קצרות","לבקש לעשות הכול מחדש"],1],["Claude נותן נתון עם קישור. מה עושים?",["משתמשים בלי לבדוק","פותחים את הקישור ובודקים שהנתון שם","שואלים מישהו אם Claude טוב"],1]],"g":[["בינה מלאכותית (AI)","תוכנה שמבינה וכותבת טקסט כמו בן אדם"],["Anthropic","החברה שיצרה את Claude"],["תוכנית (Plan)","סוג החשבון; כל אחד נותן יותר או פחות שימוש"],["אפליקציית מחשב (Desktop app)","התוכנה של Claude שמתקינים במחשב"],["צ'אט (Chat)","שיחה אחת עם Claude"],["תפריט צד (Sidebar)","הרשימה בצד עם הצ'אטים והפרויקטים"],["פרומפט (Prompt)","הבקשה שכותבים ל-Claude"],["לצרף (Attach)","להוסיף תמונה או קובץ להודעה"],["טוקן (Token)","חתיכה קטנה של מילה; כך Claude מודד עבודה"],["מגבלת שימוש","כמה אפשר להשתמש ב-Claude בפרק זמן"],["זיכרון (Memory)","מה ש-Claude שומר עליכם בין צ'אטים"],["פרויקט (Project)","תיקייה עם צ'אטים, קבצים והוראות משלה"],["הוראות (Instructions)","כללים קבועים ש-Claude מקיים בתוך פרויקט"],["הזיה (Hallucination)","כשהבינה המלאכותית ממציאה נתון ואומרת אותו כאילו הוא נכון"],["מקור","המקום שממנו מגיע נתון"]]},
+{"t":"פרומפטים: לבקש טוב כדי לקבל טוב","b":"בקשה טובה","L":[{"t":"מה זה פרומפט"},
+{"t":"הנוסחה של 4 חלקים: מי, מה, למי, איך"},
+{"t":"לתת דוגמאות כדי שיעתיק את הסגנון"},
+{"t":"לבקש פורמט: טבלה, רשימה, מייל, צעדים"},
+{"t":"לתקן בלי להתחיל מאפס"},
+{"t":"קודים משלכם: #קצר, #אנושי ועוד"},
+{"t":"10 פרומפטים מוכנים להעתקה"}],"q":[],"g":[]},
+{"t":"מסמכים: ש-Claude יקרא בשבילכם","b":"קורא מהיר","L":[{"t":"להעלות קבצים: PDF, וורד, אקסל ותמונות"},
+{"t":"לסכם מסמך ארוך"},
+{"t":"להוציא נתונים לטבלה"},
+{"t":"להשוות שני מסמכים"},
+{"t":"לקרוא תמונות וצילומי מסך"},
+{"t":"לבדוק חוזה (בלי להחליף עורך דין)"},
+{"t":"לשמור על המידע הפרטי"}],"q":[],"g":[]},
+{"t":"תוכן: לכתוב וליצור עם Claude","b":"עט טוב","L":[{"t":"מיילים שנשמעים כמוכם"},
+{"t":"פוסטים לרשתות חברתיות"},
+{"t":"הצעות מחיר ומצגות"},
+{"t":"מדריכים צעד אחר צעד"},
+{"t":"לתרגם ל-3 שפות"},
+{"t":"תמונות ועיצוב עם Canva"},
+{"t":"שלא יישמע כמו רובוט"}],"q":[],"g":[]},
+{"t":"פרודוקטיביות ואוטומציה","b":"טייס אוטומטי","L":[{"t":"מחברים: המפתח לאפליקציות שלכם"},
+{"t":"Gmail ויומן Google"},
+{"t":"Google Drive, Docs ו-Sheets"},
+{"t":"Microsoft 365: וורד, אקסל, PowerPoint ו-Outlook"},
+{"t":"Apple: יומן, פתקים, Pages, Numbers ו-Keynote"},
+{"t":"משימות מתוזמנות: Claude עובד לבד"},
+{"t":"סקילים, פלאגינים וסוכנים"},
+{"t":"MCP בקלות"}],"q":[],"g":[]},
+{"t":"פרויקטים אמיתיים: מרעיון לתוצאה","b":"בוגר הקורס","L":[{"t":"מה זה מוקאפ"},
+{"t":"האפליקציה הראשונה בלי לתכנת"},
+{"t":"Claude Code ו-GitHub בקלות"},
+{"t":"מקרה אמיתי: הצעה מסחרית מלאה"},
+{"t":"מקרה אמיתי: סקר שוק"},
+{"t":"מקרה אמיתי: עסק קטן עם AI"},
+{"t":"לקבל תשלום על העבודה"},
+{"t":"פרויקט סיום"}],"q":[],"g":[]}]};
+const IC=["🤖","✍️","📄","🎨","⚡","🚀"],MIN=D.es.map(m=>m.L.map(l=>l.m));
+const K=DEMO?"simpleclaude.demo.v2":"simpleclaude.v2";
+const zero=()=>({done:{},qz:{},xp:0,stk:0,day:""});
+let S={lang:"es",free:false,...zero()};
+try{const r=JSON.parse(localStorage.getItem(K)||"null"),o=JSON.parse(localStorage.getItem("simpleclaude.v1")||"null");if(r)S=Object.assign(S,r);else if(o&&UI[o.lang])S.lang=o.lang}catch(e){}
+if(!UI[S.lang])S.lang="es";
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T=k=>UI[S.lang][k],C=()=>D[S.lang];
+const NM=DEMO?1:6,PASS=4;
+/* all = paradas de la ruta: [módulo, lección] y [módulo,"q"] para el quiz */
+const all=[];D.es.forEach((m,i)=>{if(i<NM){m.L.forEach((_,j)=>all.push([i,j]));all.push([i,"q"])}});
+const isDone=(i,j)=>j==="q"?(S.qz[i]||0)>=PASS:!!S.done[i+"-"+j];
+const isOpen=n=>S.free||n===0||isDone(...all[n-1])||isDone(...all[n]);
+const nextN=()=>all.findIndex(p=>!isDone(...p));
+const ds=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),today=()=>ds(new Date()),yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
+const strk=()=>S.day===today()||S.day===yday()?S.stk:0;
+function hit(xp){S.xp+=xp;if(S.day!==today()){S.stk=S.day===yday()?S.stk+1:1;S.day=today()}save()}
+const totL=D.es.reduce((a,m)=>a+m.L.length,0);
+function name(i,j){return j==="q"?T("quiz"):C()[i].L[j].t}
+function render(){
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+  $("tag").textContent=T(DEMO?"tagd":"tag");$("gq").placeholder=T("search");$("gq").setAttribute("aria-label",T("search"));
+  $("langs").innerHTML=[["es","ES"],["en","EN"],["he","עב"]].map(([k,l])=>`<button class="${S.lang===k?"on":""}" data-l="${k}">${l}</button>`).join("");
+  $("stk").textContent=$("pstk").textContent=strk();$("xp").textContent=$("pxp").textContent=S.xp;$("nl").textContent=totL;
+  const n=nextN(),cnt=all.filter(p=>isDone(...p)).length;
+  if(n<0){$("resume").innerHTML=`<span class="ic">🏆</span><span style="flex:1"><b>${T(DEMO?"demodone":"alldone")}</b></span>`;$("golab").textContent=T("route")}
+  else{const [i,j]=all[n];$("resume").innerHTML=`<span class="ic">${IC[i]}</span><span style="flex:1"><small>${T("resume")} · ${T("mod")} ${i+1}</small><b>${name(i,j)}</b><div class="bar"><i style="width:${Math.round(cnt/all.length*100)}%"></i></div></span>`;$("golab").textContent=T(cnt?"cont":"start")}
+  $("mods").innerHTML=C().map((m,i)=>{
+    const row=(j,t,sub)=>{const n=all.findIndex(p=>p[0]===i&&p[1]===j),a=n>=0,d=a&&isDone(i,j),o=a&&isOpen(n);
+      return `<button class="les ${d?"done":o?"open":"lock"} ${j==="q"?"qz":""}" data-n="${n}" ${o?"":"disabled"}><span class="dot">${d?"✓":!o?"🔒":j==="q"?"?":j+1}</span><span>${t}</span><small>${sub}</small></button>`};
+    return `<section class="mod"><header><span class="ic">${IC[i]}</span><span><small>${T("mod")} ${i+1}${i<NM?"":" · "+T("soon")}</small><b>${m.t}</b></span></header>${m.L.map((l,j)=>row(j,l.t,MIN[i][j]+" "+T("min"))).join("")}${row("q",T("quiz"),"4 "+T("min"))}</section>`}).join("");
+  $("mrows").innerHTML=C().slice(0,NM).map((m,i)=>{const d=m.L.filter((_,j)=>isDone(i,j)).length;return `<div class="mrow"><div><span>${IC[i]} ${m.t}</span><small>${d}/${m.L.length}</small></div><div class="bar"><i style="width:${d/m.L.length*100}%"></i></div></div>`}).join("");
+  $("bdg").innerHTML=C().slice(0,NM).map((m,i)=>`<div class="${isDone(i,"q")?"got":""}"><span>${isDone(i,"q")?"🏅":"🔒"}</span>${m.b}</div>`).join("");
+  $("free").checked=S.free;$("code").value=btoa(JSON.stringify({d:Object.keys(S.done),q:S.qz,x:S.xp,s:S.stk,y:S.day}));
+  gloss();
+}
+function gloss(){const q=$("gq").value.trim().toLowerCase(),seen={},strip=h=>h.replace(/<[^>]+>/g,"");
+  const L=C().slice(0,NM).flatMap(m=>m.g).filter(([a])=>{const k=a.toLowerCase().replace(/\s*\(.*/,"");return seen[k]?0:seen[k]=1}).sort((a,b)=>a[0].localeCompare(b[0],S.lang)).filter(([a,b])=>!q||strip(a+" "+b).toLowerCase().includes(q));
+  $("gl").innerHTML=L.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")||`<p>${T("none")}</p>`}
+function view(v){["home","path","glo","prog"].forEach(k=>$("v-"+k).classList.toggle("hide",k!==v));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));scrollTo(0,0)}
+/* Dibujos de ejemplo */
+function mock(i,j){const w=h=>`<figure class="mock">${h}<figcaption>${T("mockn")}</figcaption></figure>`,m=T("m");
+  if(i===0&&j===2)return w(`<div class="ph z"><div class="zs"><b>3</b>${m[2]}<em><b>4</b>${m[3]}</em></div><div class="zc"><span><b>2</b>${m[1]}</span><div class="zi"><b>1</b>${m[0]}<i>+</i><i>🎤</i></div></div></div>`);
+  if(i===0&&j===3)return w(`<div class="ph"><p class="me">${T("you")}</p><p class="cl">${T("ans")}</p><p class="me">${T("sh")}</p><p class="cl">${T("ans2")}<u>⧉ ${T("copy")}</u></p></div>`);
+  if(i===2&&j===0)return w(`<div class="ph"><div class="mn"><span>📷 ${T("cam")}</span><span>🖼️ ${T("photos")}</span><span class="hi">📁 ${T("files")}</span></div><div class="zi"><i class="hi">+</i>${m[0]}<i>🎤</i></div></div>`);
+  return ""}
+/* Lección (4 tarjetas) y quiz (5 preguntas) */
+let cur=null,step=0,pick=-1,checked=false,good=0,ord=[],first=false;
+const shuf=()=>[0,1,2].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+function open(n){if(n<0||!isOpen(n))return;cur=all[n];step=0;pick=-1;checked=false;good=0;ord=Array.from({length:5},shuf);$("lesson").classList.remove("hide");document.body.style.overflow="hidden";draw();$("close").focus({preventScroll:true})}
+function closeL(){$("lesson").classList.add("hide");document.body.style.overflow="";cur=null;render()}
+const chi='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#chispi"/></svg>';
+function draw(){
+  const [i,j]=cur,m=C()[i],nx=$("next"),pv=$("prev"),qz=j==="q",N=qz?5:4;
+  $("lbar").style.width=Math.round(Math.min(step,N)/N*100)+"%";nx.disabled=false;pv.classList.toggle("hide",qz||step===0||step>=N);
+  let h;
+  if(step>=N){
+    if(qz){const p=good>=PASS;h=`<div class="card win">${chi}<h3>${T("score")}: <span dir="ltr">${good}/5</span></h3><p>${p?T("pass"):T("fail")}</p>${p?`<p class="bg">🏅 ${m.b}</p>`:""}</div>`;nx.textContent=T(p?"back":"retry")}
+    else{h=`<div class="card win">${chi}<h3>${T("win")}</h3><p>${T(first?"winp":"again")}</p></div>`;nx.textContent=T("back")}
+  }else if(qz){const q=m.q[step],o=ord[step];
+    h=`<small>${T("quiz")} · ${T("qn")} ${step+1}/5</small><h3>${q[0]}</h3><div class="opts">${o.map(k=>`<button class="opt ${checked?(k===q[2]?"ok":k===pick?"no":""):(k===pick?"sel":"")}" data-k="${k}" ${checked?"disabled":""}>${q[1][k]}</button>`).join("")}</div><div class="fb" aria-live="polite">${checked?T(pick===q[2]?"ok":"no"):""}</div>`;
+    nx.textContent=T(checked?"next":"check");nx.disabled=pick<0;
+  }else{const l=m.L[j],hd=`<small>${T("mod")} ${i+1} · ${l.t}</small>`;
+    h=hd+[()=>`<h3>${T("h1")}</h3><div class="card lead">${l.i}</div><h4>${T("ex")}</h4><div class="tx">${l.e}</div>`,()=>`<h3>${T("h2")}</h3>${mock(i,j)}<div class="tx">${l.h}</div>`,()=>`<h3>${T("h3")}</h3><div class="card tq">${l.d}</div>`,()=>`<h3>${T("h4")}</h3><div class="card lead">${l.g}</div><h4>${T("words")}</h4><div class="tx">${l.w}</div>`][step]();
+    nx.textContent=T(step===3?"finish":"next")}
+  $("lbody").innerHTML=h;$("lbody").querySelectorAll(".cp").forEach(c=>c.insertAdjacentHTML("beforeend",`<button class="cb">${T("copy")}</button>`));
+  $("lesson").scrollTop=0;
+}
+$("next").onclick=()=>{
+  const [i,j]=cur,qz=j==="q",N=qz?5:4;
+  if(step>=N){if(qz&&good<PASS){open(all.findIndex(p=>p[0]===i&&p[1]==="q"));return}closeL();view("path");return}
+  if(qz){if(!checked){checked=true;if(pick===C()[i].q[step][2])good++;draw();return}checked=false;pick=-1;if(step===4){const was=isDone(i,"q");S.qz[i]=Math.max(S.qz[i]||0,good);hit(!was&&good>=PASS?50:0)}}
+  else if(step===3){first=!isDone(i,j);S.done[i+"-"+j]=1;hit(first?20:0)}
+  step++;draw()};
+$("prev").onclick=()=>{if(step>0){step--;draw()}};
+async function copy(txt,b){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e){}}
+  b.textContent=T(ok?"copied":"nocopy");setTimeout(()=>{b.textContent=T("copy")},2200)}
+$("lbody").onclick=e=>{const c=e.target.closest(".cb");if(c){copy(c.previousElementSibling.textContent,c);return}const b=e.target.closest(".opt");if(!b||checked)return;pick=+b.dataset.k;draw()};
+$("close").onclick=closeL;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)closeL()});
+$("go").onclick=()=>{const n=nextN();n<0?view("path"):open(n)};
+$("resume").onclick=()=>{const n=nextN();n<0?view("prog"):open(n)};
+$("mods").onclick=e=>{const b=e.target.closest(".les");if(b)open(+b.dataset.n)};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)view(b.dataset.v)};
+$("langs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lang=b.dataset.l;save();render()};
+$("gq").oninput=gloss;
+$("free").onchange=e=>{S.free=e.target.checked;save();render()};
+$("cpc").onclick=e=>copy($("code").value,e.target);
+$("ldb").onclick=()=>{try{const o=JSON.parse(atob($("incode").value.trim())),z=zero();o.d.forEach(k=>{if(/^[0-5]-[0-7]$/.test(k))z.done[k]=1});for(let i=0;i<6;i++)if(+o.q[i]>0)z.qz[i]=Math.min(5,+o.q[i]);z.xp=Math.max(0,+o.x||0);z.stk=Math.max(0,+o.s||0);z.day=/^\d{4}-\d\d?-\d\d?$/.test(o.y)?o.y:"";Object.assign(S,z);save();$("incode").value="";render();$("ldm").textContent=T("loaded")}catch(e){$("ldm").textContent=T("bad")}};
+let arm=false;$("reset").onclick=()=>{if(!arm){arm=true;$("reset").textContent=T("sure");setTimeout(()=>{arm=false;$("reset").textContent=T("reset")},3000);return}Object.assign(S,zero());save();arm=false;render()};
+render();
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>

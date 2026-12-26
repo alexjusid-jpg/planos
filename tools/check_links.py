@@ -95,7 +95,7 @@ if not only:
     listed = {p.get("id") for p in P}
     for d in sorted({f.split("/")[0] for f in files if "/" in f}):
         if os.path.exists(os.path.join(ROOT, d, "index.html")) and d not in listed \
-                and d not in ("covers", "mis-apps", "solicitud", "tools"):
+                and d not in ("covers", "mis-apps", "simple-claude", "solicitud", "tools"):
             pj_problems.append(f"La carpeta '{d}' tiene página pero NO está en la lista del inicio (projects.json)")
 
 print(f"Links revisados: {checked}")
