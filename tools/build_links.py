@@ -9,7 +9,7 @@ DRIVE = "https://drive.google.com/drive/folders/11MzCqTsBpkAmVZZTIBMpuKlKnmzBcls
 
 GROUPS = [
  ("Mis herramientas · הכלים שלי · My tools", "Solo para mí — no compartir", [
-   ("🏠 Inicio – todos los proyectos", "דף הבית – כל הפרויקטים", S),
+   ("🏠 Inicio – todos los proyectos", "דף הבית – כל הפרויקטים", S + "lista-m7q4xk29vt/"),
    ("📁 Google Drive – App Planos Máster", "גוגל דרייב", DRIVE),
    ("💻 Código (GitHub)", "קוד", "https://github.com/alexjusid-jpg/planos"),
    ("⚙️ Activar envío automático (instrucciones)", "הוראות", "https://github.com/alexjusid-jpg/planos/blob/main/tools/apps_script/INSTRUCCIONES.md")]),

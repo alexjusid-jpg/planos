@@ -79,6 +79,6 @@ for p in PROJECTS:
     entry["zip"] = zips
     out.append(entry)
 
-json.dump(out, open(os.path.join(ROOT, "projects.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(ROOT, "lista-m7q4xk29vt", "projects.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for e in out:
     print(e["id"], {l: round(z["bytes"] / 1e6, 1) for l, z in e["zip"].items()}, "MB")

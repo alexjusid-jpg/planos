@@ -47,7 +47,12 @@ for f in files:
         continue
     txt = open(os.path.join(ROOT, f), encoding="utf-8", errors="ignore").read()
     base = os.path.dirname(f)
+    mb = re.search(r'<base href="([^":]+)"', txt)
+    if mb:
+        base = os.path.normpath(os.path.join(base, mb.group(1)))
     for m in ATTR.finditer(txt):
+        if txt[max(0, m.start() - 6):m.start()].lower() == "<base ":
+            continue  # <base href> no es un link
         ref = (m.group(1) or m.group(2) or "").strip()
         if not ref or ref.lower().startswith(SKIP) or "${" in ref or "{{" in ref or "+" in ref:
             continue
@@ -67,7 +72,7 @@ if not only:
     src = open(os.path.join(ROOT, "tools", "build_projects.py"), encoding="utf-8").read()
     in_script = set(re.findall(r'"id":\s*"([^"]+)"', src))
     try:
-        in_json = [p["id"] for p in json.load(open(os.path.join(ROOT, "projects.json"), encoding="utf-8"))]
+        in_json = [p["id"] for p in json.load(open(os.path.join(ROOT, "lista-m7q4xk29vt", "projects.json"), encoding="utf-8"))]
     except Exception:
         in_json = []
     for pid in in_json:
@@ -76,7 +81,7 @@ if not only:
                                "(si se vuelve a correr el programa, desaparece del inicio)")
 if not only:
     try:
-        P = json.load(open(os.path.join(ROOT, "projects.json"), encoding="utf-8"))
+        P = json.load(open(os.path.join(ROOT, "lista-m7q4xk29vt", "projects.json"), encoding="utf-8"))
     except Exception as e:  # noqa
         P = []
         pj_problems.append(f"projects.json no se pudo leer: {e}")
@@ -95,7 +100,7 @@ if not only:
     listed = {p.get("id") for p in P}
     for d in sorted({f.split("/")[0] for f in files if "/" in f}):
         if os.path.exists(os.path.join(ROOT, d, "index.html")) and d not in listed \
-                and d not in ("covers", "mis-apps", "simple-claude", "solicitud", "tools"):
+                and d not in ("covers", "lista-m7q4xk29vt", "mis-apps", "simple-claude", "solicitud", "tools"):
             pj_problems.append(f"La carpeta '{d}' tiene página pero NO está en la lista del inicio (projects.json)")
 
 print(f"Links revisados: {checked}")

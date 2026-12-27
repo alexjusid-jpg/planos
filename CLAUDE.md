@@ -50,7 +50,9 @@ Si se agrega un proyecto, sumarlo a esta tabla.
 
 ## Cómo está armado
 
-- `index.html` — inicio: lee `projects.json` y muestra cada proyecto (abrir, compartir, link, ZIP).
+- `index.html` — portada neutra: **no nombrar proyectos ni clientes aquí** (la ve quien acorta un link).
+- `lista-m7q4xk29vt/` — lista privada de Alex: lee su `projects.json` y muestra cada proyecto (abrir, compartir, link, ZIP).
+  No mandar esta dirección a clientes. No es una clave: solo no está enlazada desde la portada.
 - `<proyecto>/` — cada proyecto. Dos formas:
   - con carpetas `es/`, `en/`, `he/` (una página por idioma), p. ej. `yoseftal_rev08`, `migdalei`;
   - una sola `index.html` con selector de idioma interno (textos en un objeto de traducciones),
